@@ -1,43 +1,43 @@
-# 🗂 SYL-CMS — Serverless Content Management System
+# 🗂 SYL CMS — Statik İçerik Yönetim Sistemi
 
 [![License](https://img.shields.io/badge/license-MIT-green)](#{})
-[![PWA](https://img.shields.io/badge/PWA-ready-blue)](#{})
+[![PWA](https://img.shields.io/badge/PWA-ready-indigo)](#{})
 [![No Server](https://img.shields.io/badge/server-none-green)](#{})
 
-> **[🌐 Demo](https://mustafa-soylu-full-stack-developer.github.io/syl-cms/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/syl-cms)
+> **[🌐 Demo Site](https://mustafa-soylu-full-stack-developer.github.io/syl-cms/)** · [GitHub](https://github.com/mustafa-soylu-full-stack-developer/syl-cms)
 
-## Türkçe
+## Demo Girişleri
 
-SYL ekosistemi üzerine kurulu, sunucusuz içerik yönetim sistemi.
-GitHub Pages, Netlify, Vercel, Cloudflare Pages gibi ücretsiz statik platformlarda çalışır.
+| Kullanıcı | Şifre | Rol |
+|-----------|-------|-----|
+| `admin` | `syl2024` | Süper Admin |
+| `editor` | `edit123` | Editör |
+| `uye` | `uye456` | Üye |
+| `misafir` | `mis789` | Misafir |
 
-### Özellikler
-- **Rol tabanlı üyelik**: Süper Admin, Admin, Editör, Ziyaretçi
-- **Web Crypto API**: AES-256-GCM ile şifreli oturum yönetimi
-- **SylAmbar benzeri depolama**: localStorage + IndexedDB
-- **İçerik yönetimi**: Makale, medya, sayfa, menü
-- **20+ statik platform desteği**: GitHub Pages, Netlify, Vercel...
+> ⚠ Demo modunda veriler saklanmaz — sekme kapanınca silinir.
+
+## Özellikler
+
+- **Rol tabanlı yetki**: Süper Admin, Admin, Editör, Üye, Misafir
+- **İçerik yönetimi**: Makale ekleme, silme, yayınlama
+- **Medya kütüphanesi**: Dosya yükleme, listeleme
+- **Hizmetler & Ürünler**: Kart tabanlı yönetim
+- **İletişim**: Mesaj gönderme ve yönetimi
+- **Kullanıcı yönetimi**: Rol tablosu
+- **Profil**: Ad, e-posta, biyografi güncelleme
+- **Ayarlar**: Veri dışa aktarma, temizleme
+- **Animasyonlu onboarding**: 4 adımlı tanıtım
 - **PWA**: İnternetsiz çalışır
+- **Web Crypto**: AES-256-GCM şifreleme hazır
 
-### Desteklenen Platformlar
-GitHub Pages · Netlify · Vercel · Cloudflare Pages · GitLab Pages ·
-Firebase Hosting · Surge.sh · Render (Static) · Deno Deploy · Fly.io
+## Kurulum
 
-### Kurulum
 ```bash
-git clone https://github.com/mustafa-soylu-full-stack-developer/syl-cms.git
-# GitHub Pages: Settings → Pages → Deploy from main
-# Netlify: sürükle-bırak veya git bağla
-# Vercel: vercel --prod
+# Kullanıma hazır — hiçbir kurulum gerekmez
+# GitHub Pages, Netlify, Vercel, Cloudflare Pages'ta çalışır
+# Demo: https://mustafa-soylu-full-stack-developer.github.io/syl-cms/
 ```
 
-## English
-
-Serverless CMS built on the SYL ecosystem. No backend, no database server.
-Works on 20+ free static platforms.
-
 ---
-[![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black?logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
-
-<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir.</sub>
+<sub>Mustafa SOYLU tarafından insanlık adına ücretsiz. MIT lisansı.</sub>
