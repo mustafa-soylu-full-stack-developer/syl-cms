@@ -1,17 +1,16 @@
-SITE_ADI SYL CMS — Hakkimizda
-TEMA karanlık
+# -*- coding: syl -*-
+# hakkimizda.syl — SYL CMS
+# Bu .syl dosyasi SylGor tarafindan hakkimizda.html'e donusturulur.
+# Motor: python sylgor_build.py
+# Versiyon: 2.65 — Mustafa SOYLU
 
-BASLIK SYL CMS Hakkinda
+SITE_ADI SYL CMS
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
 
-METIN SYL ekosistemi araclariyla gelistirilmis, statik ortamda tam calisan icerik yonetim sistemi.
-METIN Sunucu gerektirmez. GitHub Pages, Netlify, Vercel gibi 20+ ucretsiz platformda calisir.
-
-BOLUM SYL Araclari
-
-TABLO Arac | Kullanim Alani
-SATIR SylAmbar | JSON veri depolama
-SATIR SylSir v2 | AES-256-GCM sifreleme
-SATIR SylOz | SHA-256 butunluk kontrolu
-SATIR SylGor | .syl sayfa donusturme
+BASLIK "Hakkimizda"
+METIN "Bu sayfa SylGor motoru tarafindan .syl kaynak kodundan uretilmistir."
+METIN "Kaynak: pages/hakkimizda.syl"
+METIN "Duzenlemek icin bu .syl dosyasini guncelleyin, python sylgor_build.py komutunu calistirin."
 
 FOOTER
