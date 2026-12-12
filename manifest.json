@@ -1,7 +1,7 @@
 {
   "name": "SYL CMS",
   "short_name": "SYLCMS",
-  "description": "Statik ortamda çalışan tam içerik yönetim sistemi — SYL ekosistemi ile",
+  "description": "Statik ortamda tam CMS — SYL ekosistemi",
   "start_url": "/syl-cms/",
   "scope": "/syl-cms/",
   "display": "standalone",
@@ -13,7 +13,7 @@
       "src": "logo.png",
       "sizes": "any",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
