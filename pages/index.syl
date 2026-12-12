@@ -1,0 +1,33 @@
+# -*- coding: syl -*-
+# index.syl — SYL CMS Ana Sayfa
+# Bu .syl dosyasi SylGor tarafindan index.html'e donusturulur.
+# Versiyon: 2.65 — Mustafa SOYLU
+
+SITE_ADI SYL CMS
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
+
+BASLIK "SYL CMS — Statik Sitede Tam Backend"
+
+LANG_BASLA tr
+METIN "Sunucu olmadan, 25+ ucretsiz platformda tam calisan icerik yonetim sistemi."
+METIN "SylAmbar veritabani, SylSir v2 sifreleme, SylOz butunluk kontrolu — hepsi SYL araclariyla."
+LANG_BITIS
+
+LANG_BASLA en
+METIN "Fully functional content management system without a server, on 25+ free platforms."
+METIN "SylAmbar database, SylSir v2 encryption, SylOz integrity check — all built with SYL tools."
+LANG_BITIS
+
+STAT_GRID_BASI
+STAT 25+ | Desteklenen Platform
+STAT 5 | Kullanici Rolu
+STAT AES | 256-GCM Sifre
+STAT MIT | Lisans
+STAT_GRID_SONU
+
+DUGME "Demo Dene" | index.html | primary
+DUGME "Platformlar" | platformlar.html | secondary
+DUGME "GitHub" | https://github.com/mustafa-soylu-full-stack-developer/syl-cms | ghost
+
+FOOTER
