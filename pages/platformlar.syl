@@ -1,15 +1,45 @@
+# -*- coding: syl -*-
+# platformlar.syl — SYL CMS 25+ Platform Destegi
+# Bu .syl dosyasi SylGor tarafindan platformlar.html'e donusturulur.
+# Versiyon: 2.65 — Mustafa SOYLU
+
 SITE_ADI SYL CMS Platform Destegi
 REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
 DILLER tr, en
 
-BASLIK "25+ Ucretsiz Platformda Admin Paneli"
+BASLIK "25+ Ucretsiz Platformda Admin Paneli & Backend"
 
 LANG_BASLA tr
-METIN "SYL CMS, GitHub Pages, Netlify, Vercel ve 22 daha fazla platformda sunucu olmadan calisir."
+METIN "SYL CMS, GitHub Pages, Netlify, Vercel, Cloudflare Pages ve 21 daha fazla ucretsiz platformda sunucu olmadan calisir."
+METIN "Admin paneli, icerik yonetimi, rol tabanlı yetki — hepsi tarayicida, sifirli maliyet ile."
 LANG_BITIS
 
 LANG_BASLA en
-METIN "SYL CMS runs on GitHub Pages, Netlify, Vercel and 22+ more platforms without any server."
+METIN "SYL CMS runs on GitHub Pages, Netlify, Vercel, Cloudflare Pages and 21 more free platforms without any server."
+METIN "Admin panel, content management, role-based access — all in the browser, zero cost."
 LANG_BITIS
+
+BOLUM Desteklenen Platformlar
+
+TABLO Platform | Subdomain | Hiz | Deploy Komutu
+SATIR GitHub Pages | kullanici.github.io | Hizli | git push
+SATIR Netlify | site.netlify.app | Cok Hizli | netlify deploy --prod
+SATIR Vercel | site.vercel.app | Cok Hizli | vercel --prod
+SATIR Cloudflare Pages | site.pages.dev | En Hizli | GitHub bagla
+SATIR Firebase Hosting | site.web.app | Hizli | firebase deploy
+SATIR Render | site.onrender.com | Hizli | git push
+SATIR Surge.sh | site.surge.sh | Hizli | surge
+SATIR GitLab Pages | user.gitlab.io | Orta | CI/CD
+SATIR Kinsta | site.kinsta.app | Cok Hizli | GitHub bagla
+SATIR Railway | site.up.railway.app | Hizli | git push
+
+BOLUM SYL Araclari ile Gelistirildi
+
+KART_GRID_BASI
+KART SylAmbar | JSON belge veritabani — localStorage | Veri depolama
+KART SylSir v2 | AES-256-GCM sifreleme | Guvenlik
+KART SylOz | SHA-256 butunluk kontrolu | Dogrulama
+KART SylGor | .syl sayfa render motoru | Gorunum
+KART_GRID_SONU
 
 FOOTER
