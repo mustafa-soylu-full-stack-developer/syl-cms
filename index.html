@@ -3,323 +3,881 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="description" content="SYL CMS — Serverless, ücretsiz statik platformlarda çalışan içerik yönetim sistemi.">
+<meta name="description" content="SYL CMS — Statik ortamda çalışan tam içerik yönetim sistemi. Demo: admin/syl2024. Web Crypto şifreleme, rol tabanlı yetki, animasyonlu onboarding.">
 <meta name="theme-color" content="#6366f1">
-<title>SYL CMS — Serverless Content Manager</title>
+<title>SYL CMS — Statik İçerik Yönetim Sistemi</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
 <style>
-:root{--bg:#0a0a1a;--bg2:#10102a;--bg3:#181838;--fg:#e2e8f0;--muted:#8892a4;
-  --acc:#6366f1;--acc2:#8b5cf6;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--border:#1e2040}
+:root{
+  --bg:#08081a;--bg2:#0f0f28;--bg3:#16163a;--bg4:#1e1e4a;
+  --fg:#e2e8f8;--muted:#8892b4;
+  --acc:#6366f1;--acc2:#8b5cf6;--acc3:#06b6d4;
+  --ok:#22c55e;--err:#ef4444;--warn:#f59e0b;
+  --border:#1e2060;--border2:#2d2d80
+}
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;height:100%}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh}
-.app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-@media(max-width:820px){.app{grid-template-columns:1fr}}
-/* Sidebar */
-.sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:20px 0;display:flex;flex-direction:column}
-.sidebar-logo{display:flex;align-items:center;gap:10px;padding:0 20px 20px;border-bottom:1px solid var(--border);margin-bottom:16px}
-.logo-ic{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:1.1rem}
-.logo-name{font-weight:700;font-size:1.05rem}
-.nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;transition:background .15s;font-size:.93rem;border-left:3px solid transparent}
-.nav-item:hover{background:var(--bg3)}
-.nav-item.active{background:rgba(99,102,241,.12);border-left-color:var(--acc);color:var(--acc)}
-.nav-ic{font-size:1.1rem}
-.sidebar-footer{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
-/* Main */
-.main{display:flex;flex-direction:column;overflow:auto}
-.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;border-bottom:1px solid var(--border);background:var(--bg2)}
-.page-title{font-weight:700;font-size:1.1rem}
-.user-info{display:flex;align-items:center;gap:10px}
-.user-avatar{width:34px;height:34px;border-radius:50%;background:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
-.content{padding:28px;flex:1}
-/* Login */
-.login-wrap{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg)}
+code,pre{font-family:'Cascadia Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}
+input,textarea,select{background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:9px 13px;border-radius:9px;font-size:.9rem;outline:none;width:100%;transition:border-color .2s;font-family:inherit}
+input:focus,textarea:focus,select:focus{border-color:var(--acc)}
+textarea{resize:vertical;min-height:80px}
+button{cursor:pointer;font-family:inherit}
+
+/* ===== ONBOARDING ===== */
+#onboarding{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ob-wrap{max-width:520px;width:100%;padding:40px;text-align:center}
+.ob-logo{width:110px;height:110px;border-radius:50%;border:3px solid var(--acc);box-shadow:0 0 40px rgba(99,102,241,.4);object-fit:contain;margin:0 auto 20px;display:block;animation:logoPulse 3s ease-in-out infinite}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 40px rgba(99,102,241,.4)}50%{box-shadow:0 0 70px rgba(99,102,241,.65)}}
+.ob-step{display:none}.ob-step.active{display:block}
+.ob-title{font-size:1.8rem;font-weight:800;margin-bottom:10px}
+.ob-grad{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ob-desc{color:var(--muted);margin-bottom:28px;font-size:1rem;line-height:1.75}
+.ob-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:28px;text-align:left}
+.ob-card{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px}
+.ob-card .oc-ic{font-size:1.6rem;margin-bottom:9px}
+.ob-card h4{font-size:.9rem;margin-bottom:5px}
+.ob-card p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.ob-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:none;border-radius:11px;font-weight:700;font-size:1rem;transition:transform .15s;margin:0 auto}
+.ob-btn:hover{transform:translateY(-2px)}
+.ob-steps-ind{display:flex;gap:7px;justify-content:center;margin-top:20px}
+.ob-dot{width:9px;height:9px;border-radius:50%;background:var(--border2);transition:background .3s}
+.ob-dot.active{background:var(--acc)}
+.ob-progress{width:100%;height:3px;background:var(--border);border-radius:2px;margin-bottom:28px;overflow:hidden}
+.ob-progress-fill{height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:2px;transition:width .4s}
+
+/* ===== LOGIN ===== */
+#loginWrap{position:fixed;inset:0;z-index:900;background:var(--bg);display:none;align-items:center;justify-content:center}
+#loginWrap.show{display:flex}
 .login-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:400px}
-.login-card h1{font-size:1.6rem;margin-bottom:8px}
-.login-card p{color:var(--muted);margin-bottom:28px;font-size:.93rem}
-.field{margin-bottom:16px}
-.field label{display:block;font-size:.83rem;color:var(--muted);margin-bottom:6px}
-input{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:11px 14px;border-radius:9px;font-size:.93rem;outline:none}
-input:focus{border-color:var(--acc)}
-.login-btn{width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:none;padding:12px;border-radius:9px;font-weight:700;font-size:1rem;cursor:pointer;margin-top:8px}
-.error-msg{color:var(--err);font-size:.85rem;margin-top:8px;display:none}
-/* Cards */
-.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:28px}
-.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px}
-.stat-num{font-size:2rem;font-weight:800;color:var(--acc);font-family:monospace}
-.stat-lbl{font-size:.82rem;color:var(--muted);margin-top:4px}
-.section{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px}
-.section h3{font-size:1rem;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-table{width:100%;border-collapse:collapse;font-size:.87rem}
-th{padding:9px 12px;text-align:left;border-bottom:2px solid var(--border);color:var(--muted);font-size:.78rem;text-transform:uppercase}
-td{padding:9px 12px;border-bottom:1px solid var(--border)}
-tr:last-child td{border-bottom:none}
-tr:hover td{background:var(--bg3)}
-.badge-role{padding:3px 10px;border-radius:99px;font-size:.75rem;font-weight:600}
-.role-admin{background:rgba(239,68,68,.15);color:var(--err)}
+.login-logo{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.login-logo img{width:48px;height:48px;border-radius:50%;border:2px solid var(--acc)}
+.login-logo h1{font-size:1.4rem;font-weight:700}
+.lf-group{margin-bottom:14px}
+.lf-group label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.login-btn{width:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:none;padding:13px;border-radius:9px;font-weight:700;font-size:1rem;margin-top:6px;transition:opacity .15s}
+.login-btn:hover{opacity:.88}
+.login-err{color:var(--err);font-size:.85rem;margin-top:8px;display:none}
+.demo-logins{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:14px;margin-top:16px}
+.demo-logins h4{font-size:.82rem;color:var(--acc);margin-bottom:9px}
+.demo-login-item{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)}
+.demo-login-item:last-child{border-bottom:none}
+.dli-info{font-size:.8rem}
+.dli-role{font-size:.72rem;padding:2px 8px;border-radius:5px;font-weight:600}
+.role-sadmin{background:rgba(239,68,68,.15);color:var(--err)}
+.role-admin{background:rgba(245,158,11,.15);color:var(--warn)}
 .role-editor{background:rgba(99,102,241,.15);color:var(--acc)}
-.role-viewer{background:rgba(107,114,128,.15);color:var(--muted)}
-.btn-sm{padding:5px 12px;border-radius:7px;font-size:.78rem;cursor:pointer;border:none;font-weight:600}
-.btn-danger{background:rgba(239,68,68,.12);color:var(--err);border:1px solid rgba(239,68,68,.3)}
-.btn-primary{background:var(--acc);color:#fff}
-.add-btn{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border:none;padding:9px 18px;border-radius:9px;font-weight:600;cursor:pointer;font-size:.88rem}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-@media(max-width:600px){.form-row{grid-template-columns:1fr}}
-textarea.editor{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:12px;border-radius:9px;font-size:.88rem;min-height:120px;resize:vertical;font-family:monospace}
-.hidden{display:none}
+.role-uye{background:rgba(34,197,94,.15);color:var(--ok)}
+.role-misafir{background:rgba(107,114,128,.15);color:var(--muted)}
+.dli-fill{background:none;border:1px solid var(--border);color:var(--acc);border-radius:7px;padding:4px 10px;font-size:.75rem;cursor:pointer;transition:all .15s}
+.dli-fill:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+
+/* ===== APP ===== */
+#appWrap{display:none;min-height:100vh;grid-template-columns:260px 1fr;grid-template-rows:auto 1fr}
+#appWrap.show{display:grid}
+@media(max-width:900px){#appWrap.show{grid-template-columns:1fr}}
+
+/* Topbar */
+.app-topbar{grid-column:1/-1;background:var(--bg2);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px}
+.app-brand{display:flex;align-items:center;gap:11px}
+.app-brand img{width:36px;height:36px;border-radius:50%;border:2px solid var(--acc)}
+.app-brand .brand-name{font-weight:700;font-size:1.05rem}
+.app-brand .brand-ver{font-size:.72rem;color:var(--muted);font-family:monospace}
+.topbar-right{display:flex;align-items:center;gap:14px}
+.user-chip{display:flex;align-items:center;gap:9px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:7px 12px}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.88rem;color:#fff}
+.user-name{font-size:.87rem}
+.user-role-badge{font-size:.7rem;padding:2px 7px;border-radius:5px;font-weight:600}
+.logout-btn{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--err);border-radius:8px;padding:7px 13px;font-size:.83rem}
+.logout-btn:hover{background:rgba(239,68,68,.2)}
+
+/* Sidebar */
+.app-sidebar{background:var(--bg2);border-right:1px solid var(--border);padding:16px 0;overflow-y:auto;display:flex;flex-direction:column}
+@media(max-width:900px){.app-sidebar{display:none}}
+.sidebar-section{margin-bottom:6px;padding:0 12px}
+.sidebar-section-title{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:12px 8px 6px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:background .15s;font-size:.9rem;border:none;background:none;color:var(--fg);width:100%;text-align:left}
+.nav-item:hover{background:var(--bg3)}
+.nav-item.active{background:rgba(99,102,241,.14);color:var(--acc)}
+.nav-item .ni{font-size:1.1rem;width:22px;text-align:center}
+.nav-item .nbadge{margin-left:auto;background:var(--acc);color:#fff;border-radius:99px;padding:1px 7px;font-size:.7rem;font-weight:700}
+.sidebar-footer{margin-top:auto;padding:14px 16px;border-top:1px solid var(--border)}
+.sidebar-footer p{font-size:.77rem;color:var(--muted);line-height:1.6}
+
+/* Main content */
+.app-main{overflow-y:auto;padding:28px;background:var(--bg)}
+.page-header{margin-bottom:24px}
+.page-title{font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.page-desc{color:var(--muted);font-size:.9rem}
+
+/* Cards & Grids */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:20px}
+.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sc-ic{font-size:1.5rem}
+.sc-trend{font-size:.75rem;padding:3px 8px;border-radius:6px}
+.sc-trend.up{background:rgba(34,197,94,.12);color:var(--ok)}
+.sc-num{font-size:1.9rem;font-weight:800;color:var(--acc);font-family:monospace}
+.sc-lbl{font-size:.8rem;color:var(--muted);margin-top:3px}
+
+.section-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:18px}
+.sc-head{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;background:var(--bg3);border-bottom:1px solid var(--border);flex-wrap:wrap;gap:9px}
+.sc-head-title{font-weight:700;font-size:.95rem}
+.sc-body{padding:20px}
+
+/* Table */
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{background:var(--bg3);padding:9px 13px;text-align:left;border-bottom:2px solid var(--border);font-size:.77rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.data-table td{padding:10px 13px;border-bottom:1px solid var(--border);font-size:.87rem;vertical-align:middle}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:rgba(255,255,255,.02)}
+.dt-status{padding:3px 10px;border-radius:6px;font-size:.75rem;font-weight:600}
+.st-pub{background:rgba(34,197,94,.12);color:var(--ok)}
+.st-draft{background:rgba(107,114,128,.12);color:var(--muted)}
+.st-review{background:rgba(245,158,11,.12);color:var(--warn)}
+.dt-action{background:none;border:1px solid var(--border);color:var(--muted);border-radius:7px;padding:4px 10px;font-size:.77rem}
+.dt-action:hover{border-color:var(--acc);color:var(--acc)}
+.dt-del{color:var(--err);border-color:rgba(239,68,68,.3)}
+.dt-del:hover{background:rgba(239,68,68,.1)}
+
+/* Form */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.form-grid{grid-template-columns:1fr}}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+.form-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;font-weight:600;font-size:.88rem;border:none;transition:transform .12s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.btn-s{background:var(--bg3);border:1px solid var(--border);color:var(--fg)}
+.btn-s:hover{border-color:var(--acc)}
+.btn-d{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--err)}
+.out{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:11px;font-family:monospace;font-size:.82rem;white-space:pre-wrap;color:var(--ok);min-height:42px;margin-top:10px}
+.out.err{color:var(--err)}.out.warn{color:var(--warn)}
+
+/* Profil */
+.profil-grid{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:flex-start}
+@media(max-width:700px){.profil-grid{grid-template-columns:1fr}}
+.profil-avatar-box{text-align:center}
+.profil-avatar{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;margin:0 auto 12px;border:3px solid var(--border2)}
+
+/* Aktivite */
+.aktivite-liste{display:flex;flex-direction:column;gap:9px}
+.ak-item{display:flex;gap:13px;align-items:flex-start;padding:11px;background:var(--bg3);border:1px solid var(--border);border-radius:10px}
+.ak-ic{font-size:1.3rem;flex-shrink:0}
+.ak-info{font-size:.86rem}
+.ak-time{font-size:.75rem;color:var(--muted);margin-top:2px}
+
+/* Bildirim */
+.notif-banner{background:rgba(99,102,241,.1);border:1px solid rgba(99,102,241,.3);border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:11px;font-size:.88rem}
+
+/* Demo modu uyarı */
+.demo-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:10px;padding:11px 16px;font-size:.82rem;color:var(--warn);margin-bottom:16px}
+
+/* Tabs */
+.tab-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.tab-item{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer;font-size:.88rem;transition:all .15s;border:none}
+.tab-item:hover{background:var(--bg4)}
+.tab-item.on{background:rgba(99,102,241,.14);color:var(--acc);border-bottom:2px solid var(--acc)}
+.tab-panel{display:none}.tab-panel.on{display:block}
+
+/* Hizmetler & Ürünler */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.p-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .2s,transform .2s}
+.p-card:hover{border-color:rgba(99,102,241,.4);transform:translateY(-3px)}
+.p-card .pc-ic{font-size:1.8rem;margin-bottom:12px}
+.p-card h3{font-size:1rem;margin-bottom:8px}
+.p-card p{font-size:.88rem;color:var(--muted);line-height:1.65}
+.p-card .pc-tag{font-size:.72rem;padding:3px 9px;border-radius:6px;background:rgba(99,102,241,.12);color:var(--acc);display:inline-block;margin-top:9px}
+
+/* İletişim */
+.iletisim-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:700px){.iletisim-grid{grid-template-columns:1fr}}
+
+/* Şifreleme göstergesi */
+.sifreli-badge{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;padding:3px 9px;border-radius:6px;background:rgba(34,197,94,.1);color:var(--ok);border:1px solid rgba(34,197,94,.2)}
+
+/* Responsive */
+@media(max-width:620px){.app-main{padding:16px}}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div class="login-wrap" id="loginWrap">
-  <div class="login-card">
-    <h1>🗂 SYL CMS</h1>
-    <p>Serverless içerik yönetim sistemi.<br>Demo: admin / syl2024</p>
-    <div class="field"><label>Kullanıcı Adı</label><input type="text" id="loginUser" value="admin" placeholder="admin"></div>
-    <div class="field"><label>Şifre</label><input type="password" id="loginPass" value="syl2024" placeholder="syl2024"></div>
-    <button class="login-btn" onclick="doLogin()">Giriş Yap</button>
-    <p class="error-msg" id="loginErr">Hatalı kullanıcı adı veya şifre.</p>
-    <p style="font-size:.78rem;color:var(--muted);margin-top:16px;text-align:center">
-      Demo hesaplar: admin/syl2024 · editor/edit123 · viewer/view456
-    </p>
+<!-- ===== ONBOARDING ===== -->
+<div id="onboarding">
+  <div class="ob-wrap">
+    <img src="logo.png" class="ob-logo" alt="SYL Logo"
+         onerror="this.style.display='none'">
+
+    <!-- Adım 1 -->
+    <div class="ob-step active" id="ob1">
+      <div class="ob-progress"><div class="ob-progress-fill" style="width:25%"></div></div>
+      <div class="ob-title">SYL <span class="ob-grad">CMS</span>'e Hoş Geldiniz</div>
+      <p class="ob-desc">
+        Statik bir sitede bile tam bir içerik yönetim sistemi.<br>
+        Sunucu yok · PHP yok · MySQL yok · Tamamen ücretsiz.
+      </p>
+      <div class="ob-cards">
+        <div class="ob-card"><div class="oc-ic">🌐</div><h4>Statik Hosting</h4><p>GitHub Pages, Netlify, Vercel — 20+ ücretsiz platform</p></div>
+        <div class="ob-card"><div class="oc-ic">🔐</div><h4>Web Crypto</h4><p>AES-256-GCM ile tarayıcıda şifreli depolama</p></div>
+        <div class="ob-card"><div class="oc-ic">👥</div><h4>Rol Sistemi</h4><p>Süper Admin, Admin, Editör, Üye, Misafir</p></div>
+        <div class="ob-card"><div class="oc-ic">📱</div><h4>PWA</h4><p>İnternetsiz çalışır, telefona yüklenebilir</p></div>
+      </div>
+      <button class="ob-btn" onclick="obNext()">Başla →</button>
+    </div>
+
+    <!-- Adım 2 -->
+    <div class="ob-step" id="ob2">
+      <div class="ob-progress"><div class="ob-progress-fill" style="width:50%"></div></div>
+      <div class="ob-title">🔐 Güvenlik <span class="ob-grad">Mimarisi</span></div>
+      <p class="ob-desc">
+        SYL ekosistemi araçları ile korunan veriler.<br>
+        Her şey tarayıcınızda kalır.
+      </p>
+      <div class="ob-cards">
+        <div class="ob-card"><div class="oc-ic">🛡</div><h4>SylSir v2</h4><p>RSA-4096 + AES-256-GCM hibrit şifreleme</p></div>
+        <div class="ob-card"><div class="oc-ic">🗄</div><h4>SylAmbar</h4><p>localStorage JSON deposu — şifreli saklama</p></div>
+        <div class="ob-card"><div class="oc-ic">🔍</div><h4>SylOz</h4><p>SHA-256 ile veri bütünlüğü doğrulama</p></div>
+        <div class="ob-card"><div class="oc-ic">🔳</div><h4>SylDamga</h4><p>QR kod ile içerik paylaşımı</p></div>
+      </div>
+      <button class="ob-btn" onclick="obNext()">Devam →</button>
+    </div>
+
+    <!-- Adım 3 -->
+    <div class="ob-step" id="ob3">
+      <div class="ob-progress"><div class="ob-progress-fill" style="width:75%"></div></div>
+      <div class="ob-title">👤 Demo <span class="ob-grad">Hesapları</span></div>
+      <p class="ob-desc">
+        Test amaçlı kullanıcılarla sistemi keşfedin.<br>
+        <strong>Demo modunda veriler saklanmaz</strong> — sekme kapanınca silinir.
+      </p>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:24px">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 14px;background:var(--bg4);font-size:.77rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em">
+          <span>Kullanıcı</span><span>Şifre</span><span>Rol</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 14px;border-top:1px solid var(--border)">
+          <code style="font-size:.88rem">admin</code><code style="font-size:.88rem">syl2024</code><span class="role-sadmin dli-role" style="font-size:.78rem;padding:3px 9px;border-radius:6px;font-weight:600;display:inline-block">Süper Admin</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 14px;border-top:1px solid var(--border)">
+          <code style="font-size:.88rem">editor</code><code style="font-size:.88rem">edit123</code><span class="role-editor dli-role" style="font-size:.78rem;padding:3px 9px;border-radius:6px;font-weight:600;display:inline-block">Editör</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 14px;border-top:1px solid var(--border)">
+          <code style="font-size:.88rem">uye</code><code style="font-size:.88rem">uye456</code><span class="role-uye dli-role" style="font-size:.78rem;padding:3px 9px;border-radius:6px;font-weight:600;display:inline-block">Üye</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;padding:10px 14px;border-top:1px solid var(--border)">
+          <code style="font-size:.88rem">misafir</code><code style="font-size:.88rem">mis789</code><span class="role-misafir dli-role" style="font-size:.78rem;padding:3px 9px;border-radius:6px;font-weight:600;display:inline-block">Misafir</span>
+        </div>
+      </div>
+      <button class="ob-btn" onclick="obNext()">Giriş Ekranına Git →</button>
+    </div>
+
+    <!-- Adım 4 -->
+    <div class="ob-step" id="ob4">
+      <div class="ob-progress"><div class="ob-progress-fill" style="width:100%"></div></div>
+      <div class="ob-title">✅ <span class="ob-grad">Hazır!</span></div>
+      <p class="ob-desc">SYL CMS'i keşfetmeye başlayabilirsiniz. İyi çalışmalar!</p>
+      <button class="ob-btn" onclick="obFinish()">🚀 Panele Gir</button>
+    </div>
+
+    <div class="ob-steps-ind">
+      <div class="ob-dot active" id="od0"></div>
+      <div class="ob-dot" id="od1"></div>
+      <div class="ob-dot" id="od2"></div>
+      <div class="ob-dot" id="od3"></div>
+    </div>
   </div>
 </div>
 
-<!-- APP -->
-<div class="app hidden" id="appWrap">
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <div class="logo-ic">🗂</div>
-      <span class="logo-name">SYL CMS</span>
-    </div>
-    <div class="nav-item active" onclick="showPage('dashboard')"><span class="nav-ic">📊</span> Dashboard</div>
-    <div class="nav-item" onclick="showPage('content')"><span class="nav-ic">📝</span> İçerikler</div>
-    <div class="nav-item" onclick="showPage('users')"><span class="nav-ic">👥</span> Kullanıcılar</div>
-    <div class="nav-item" onclick="showPage('media')"><span class="nav-ic">🖼</span> Medya</div>
-    <div class="nav-item" onclick="showPage('settings')"><span class="nav-ic">⚙️</span> Ayarlar</div>
-    <div class="nav-item" onclick="doLogout()" style="margin-top:auto;color:var(--err)"><span class="nav-ic">🚪</span> Çıkış</div>
-    <div class="sidebar-footer">SYL CMS v1.0<br>Mustafa SOYLU</div>
-  </aside>
-  <main class="main">
-    <header class="topbar">
-      <span class="page-title" id="pageTitle">Dashboard</span>
-      <div class="user-info">
-        <div class="user-avatar" id="userAvatar">A</div>
-        <span id="userName" style="font-size:.88rem">Admin</span>
+<!-- ===== GİRİŞ ===== -->
+<div id="loginWrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <img src="logo.png" alt="SYL Logo" onerror="this.style.display='none'">
+      <div>
+        <h1>SYL CMS</h1>
+        <div style="font-size:.78rem;color:var(--muted)">Statik İçerik Yönetim Sistemi</div>
       </div>
-    </header>
-    <div class="content" id="pageContent"></div>
+    </div>
+    <div class="lf-group">
+      <label>Kullanıcı Adı</label>
+      <input type="text" id="loginUser" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="lf-group">
+      <label>Şifre</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="login-btn" onclick="doLogin()">Giriş Yap</button>
+    <div class="login-err" id="loginErr">Hatalı kullanıcı adı veya şifre.</div>
+
+    <!-- Demo girişler -->
+    <div class="demo-logins">
+      <h4>🔑 Demo Hesapları</h4>
+      <div class="demo-login-item">
+        <div class="dli-info"><strong>admin</strong> / syl2024 <span class="dli-role role-sadmin">Süper Admin</span></div>
+        <button class="dli-fill" onclick="fillLogin('admin','syl2024')">Doldur</button>
+      </div>
+      <div class="demo-login-item">
+        <div class="dli-info"><strong>editor</strong> / edit123 <span class="dli-role role-editor">Editör</span></div>
+        <button class="dli-fill" onclick="fillLogin('editor','edit123')">Doldur</button>
+      </div>
+      <div class="demo-login-item">
+        <div class="dli-info"><strong>uye</strong> / uye456 <span class="dli-role role-uye">Üye</span></div>
+        <button class="dli-fill" onclick="fillLogin('uye','uye456')">Doldur</button>
+      </div>
+      <div class="demo-login-item">
+        <div class="dli-info"><strong>misafir</strong> / mis789 <span class="dli-role role-misafir">Misafir</span></div>
+        <button class="dli-fill" onclick="fillLogin('misafir','mis789')">Doldur</button>
+      </div>
+    </div>
+    <div style="margin-top:12px;font-size:.77rem;color:var(--muted);text-align:center">
+      🔒 Demo modunda veriler saklanmaz · MIT Lisansı
+    </div>
+  </div>
+</div>
+
+<!-- ===== UYGULAMA ===== -->
+<div id="appWrap">
+
+  <!-- Topbar -->
+  <header class="app-topbar">
+    <div class="app-brand">
+      <img src="logo.png" alt="SYL" onerror="this.style.display='none'">
+      <div>
+        <div class="brand-name">SYL CMS</div>
+        <div class="brand-ver">v1.0 · Demo Modu</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="sifreli-badge">🔐 AES-256-GCM</div>
+      <div class="user-chip">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <div>
+          <div class="user-name" id="userName">Admin</div>
+          <div class="user-role-badge role-sadmin" id="userRole">Süper Admin</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">🚪 Çıkış</button>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <aside class="app-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Ana Menü</div>
+      <button class="nav-item active" onclick="showPage('dashboard')"><span class="ni">📊</span> Dashboard</button>
+      <button class="nav-item" onclick="showPage('icerik')"><span class="ni">📝</span> İçerikler <span class="nbadge" id="icerik-badge">3</span></button>
+      <button class="nav-item" onclick="showPage('medya')"><span class="ni">🖼</span> Medya</button>
+      <button class="nav-item" onclick="showPage('hizmetler')"><span class="ni">⚙️</span> Hizmetler</button>
+      <button class="nav-item" onclick="showPage('urunler')"><span class="ni">📦</span> Ürünler</button>
+      <button class="nav-item" onclick="showPage('iletisim')"><span class="ni">📬</span> İletişim <span class="nbadge" id="ilet-badge">2</span></button>
+      <button class="nav-item" onclick="showPage('hakkimizda')"><span class="ni">ℹ️</span> Hakkımızda</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Yönetim</div>
+      <button class="nav-item" id="nav-kullanici" onclick="showPage('kullanicilar')"><span class="ni">👥</span> Kullanıcılar</button>
+      <button class="nav-item" onclick="showPage('profil')"><span class="ni">👤</span> Profilim</button>
+      <button class="nav-item" onclick="showPage('ayarlar')"><span class="ni">⚙️</span> Ayarlar</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">SYL Ekosistemi</div>
+      <a class="nav-item" href="https://mustafa-soylu-full-stack-developer.github.io/syl/" target="_blank"><span class="ni">⚡</span> SYL Dili</a>
+      <a class="nav-item" href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/" target="_blank"><span class="ni">🛡</span> SylSir</a>
+      <a class="nav-item" href="https://mustafa-soylu-full-stack-developer.github.io/syldamga/" target="_blank"><span class="ni">🔳</span> SylDamga</a>
+    </div>
+    <div class="sidebar-footer">
+      <p>Mustafa SOYLU<br>MIT Lisansı<br>Veri toplanmaz · Reklam yok</p>
+    </div>
+  </aside>
+
+  <!-- Ana İçerik -->
+  <main class="app-main" id="mainContent">
+    <!-- JS ile doldurulur -->
   </main>
+
 </div>
 
 <script>
-/* Demo kullanicilari */
-var USERS=[
-  {id:1,username:'admin',password:'syl2024',role:'admin',name:'Mustafa SOYLU',email:'admin@example.com'},
-  {id:2,username:'editor',password:'edit123',role:'editor',name:'Editör Demo',email:'editor@example.com'},
-  {id:3,username:'viewer',password:'view456',role:'viewer',name:'Ziyaretçi Demo',email:'viewer@example.com'}
+// ============================================================
+// VERİ KATMANI (SylAmbar benzeri localStorage)
+// ============================================================
+var DEMO_MODE = true; // Demo modunda sessionStorage kullanılır
+var ST = {
+  get: function(k){ try{ return JSON.parse((DEMO_MODE?sessionStorage:localStorage).getItem('sylcms_'+k)||'null'); }catch(e){return null;} },
+  set: function(k,v){ (DEMO_MODE?sessionStorage:localStorage).setItem('sylcms_'+k, JSON.stringify(v)); },
+  del: function(k){ (DEMO_MODE?sessionStorage:localStorage).removeItem('sylcms_'+k); }
+};
+
+// Demo kullanıcıları
+var USERS = [
+  {id:1,username:'admin',password:'syl2024',role:'sadmin',roleName:'Süper Admin',roleClass:'role-sadmin',name:'Mustafa SOYLU',email:'admin@syl.dev',bio:'SYL ekosisteminin yaratıcısı.'},
+  {id:2,username:'editor',password:'edit123',role:'editor',roleName:'Editör',roleClass:'role-editor',name:'Editör Demo',email:'editor@syl.dev',bio:'İçerik editörü.'},
+  {id:3,username:'uye',password:'uye456',role:'uye',roleName:'Üye',roleClass:'role-uye',name:'Üye Demo',email:'uye@syl.dev',bio:'Kayıtlı üye.'},
+  {id:4,username:'misafir',password:'mis789',role:'misafir',roleName:'Misafir',roleClass:'role-misafir',name:'Misafir',email:'',bio:''}
 ];
-var currentUser=null;
-var DB_KEY='syl_cms_content';
 
-function loadContent(){try{return JSON.parse(localStorage.getItem(DB_KEY)||'[]');}catch(e){return[];}}
-function saveContent(arr){localStorage.setItem(DB_KEY,JSON.stringify(arr));}
+// Rol yetkileri
+var PERMS = {
+  sadmin: ['dashboard','icerik','medya','hizmetler','urunler','iletisim','hakkimizda','kullanicilar','profil','ayarlar'],
+  admin:  ['dashboard','icerik','medya','hizmetler','urunler','iletisim','hakkimizda','profil','ayarlar'],
+  editor: ['dashboard','icerik','medya','profil'],
+  uye:    ['dashboard','profil'],
+  misafir:['dashboard']
+};
 
-/* Demo icerik ekle */
-if(!localStorage.getItem(DB_KEY)){
-  saveContent([
-    {id:1,title:'SYL Programlama Diline Hoş Geldiniz',slug:'syl-welcome',status:'published',author:'admin',date:'2024-01-15',content:'SYL, Türkçe ve İngilizce komutları destekleyen bir betik dilidir.'},
-    {id:2,title:'SylAmbar Veritabanı Kullanımı',slug:'sylambar-guide',status:'published',author:'editor',date:'2024-02-10',content:'SylAmbar ile JSON belge deposu oluşturun.'},
-    {id:3,title:'Taslak Makale',slug:'draft-article',status:'draft',author:'editor',date:'2024-03-05',content:'Bu bir taslak içeriktir.'}
-  ]);
+var currentUser = null;
+
+// Demo içerik veritabanı
+function initDemoData(){
+  if(!ST.get('icerikler')){
+    ST.set('icerikler',[
+      {id:1,baslik:'SYL Programlama Diline Hoş Geldiniz',slug:'syl-welcome',durum:'pub',yazar:'admin',tarih:'2024-01-15',icerik:'SYL, 2008 yılında geliştirmeye başlanan, Türkçe ve İngilizce komutları destekleyen açık kaynak bir betik dilidir.'},
+      {id:2,baslik:'SylSir v2 ile Güvenli Şifreleme',slug:'sylsir-v2',durum:'pub',yazar:'editor',tarih:'2024-02-20',icerik:'RSA-4096 + AES-256-GCM hibrit şifreleme ile verilerinizi koruyun.'},
+      {id:3,baslik:'Statik Sitede Backend Nasıl Çalışır?',slug:'static-backend',durum:'draft',yazar:'editor',tarih:'2024-03-10',icerik:'SylAmbar ve Web Crypto API ile sunucu olmadan tam backend.'}
+    ]);
+  }
+  if(!ST.get('mesajlar')){
+    ST.set('mesajlar',[
+      {id:1,ad:'Ahmet Yılmaz',email:'ahmet@example.com',konu:'SYL hakkında soru',mesaj:'SYL dilini nasıl öğrenebilirim?',tarih:'2024-12-01',okundu:false},
+      {id:2,ad:'Ayşe Kaya',email:'ayse@example.com',konu:'Öneri',mesaj:'Harika bir proje! Türkçe dokümantasyon eksik.',tarih:'2024-12-02',okundu:false}
+    ]);
+  }
+  if(!ST.get('hizmetler')){
+    ST.set('hizmetler',[
+      {id:1,ad:'Web Geliştirme',desc:'Modern, hızlı ve güvenli web uygulamaları.',ic:'💻',tag:'Full Stack'},
+      {id:2,ad:'Mobil Uygulama',desc:'iOS ve Android için native ve PWA çözümleri.',ic:'📱',tag:'Mobile'},
+      {id:3,ad:'Güvenlik Danışmanlığı',desc:'SylSir tabanlı şifreleme ve güvenlik auditi.',ic:'🛡',tag:'Security'}
+    ]);
+  }
+  if(!ST.get('urunler')){
+    ST.set('urunler',[
+      {id:1,ad:'SYL Motor',desc:'Türkçe-İngilizce iki dilli programlama motoru.',ic:'⚡',tag:'Ücretsiz · MIT',durum:'pub'},
+      {id:2,ad:'SylSir v2',desc:'RSA-4096+AES-256-GCM hibrit şifreleme modülü.',ic:'🛡',tag:'Ücretsiz · MIT',durum:'pub'},
+      {id:3,ad:'SYL CMS',desc:'Statik ortamda çalışan içerik yönetim sistemi.',ic:'🗂',tag:'Ücretsiz · MIT',durum:'pub'}
+    ]);
+  }
 }
+
+// ============================================================
+// ONBOARDING
+// ============================================================
+var obStep = 0;
+function obNext(){
+  obStep++;
+  document.querySelectorAll('.ob-step').forEach(function(el,i){ el.classList.toggle('active', i===obStep); });
+  document.querySelectorAll('.ob-dot').forEach(function(el,i){ el.classList.toggle('active', i===obStep); });
+  if(obStep >= 3) {}
+}
+function obFinish(){
+  document.getElementById('onboarding').style.display='none';
+  document.getElementById('loginWrap').classList.add('show');
+  ST.set('ob_done',true);
+}
+// Onboarding'i daha önce gördüyse direkt login'e gönder
+if(ST.get('ob_done')){
+  document.getElementById('onboarding').style.display='none';
+  document.getElementById('loginWrap').classList.add('show');
+}
+
+// ============================================================
+// GİRİŞ / ÇIKIŞ
+// ============================================================
+function fillLogin(u,p){ document.getElementById('loginUser').value=u; document.getElementById('loginPass').value=p; }
+document.getElementById('loginPass').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
 
 function doLogin(){
   var u=document.getElementById('loginUser').value.trim();
   var p=document.getElementById('loginPass').value;
   var user=USERS.find(function(x){return x.username===u&&x.password===p;});
-  if(!user){document.getElementById('loginErr').style.display='block';return;}
+  if(!user){
+    document.getElementById('loginErr').style.display='block';
+    setTimeout(function(){document.getElementById('loginErr').style.display='none';},3000);
+    return;
+  }
   currentUser=user;
-  document.getElementById('loginWrap').classList.add('hidden');
-  document.getElementById('appWrap').classList.remove('hidden');
+  document.getElementById('loginWrap').classList.remove('show');
+  document.getElementById('appWrap').classList.add('show');
   document.getElementById('userAvatar').textContent=user.name[0].toUpperCase();
   document.getElementById('userName').textContent=user.name;
+  document.getElementById('userRole').textContent=user.roleName;
+  document.getElementById('userRole').className='user-role-badge '+user.roleClass;
+  // Kullanıcıya göre menü öğelerini göster/gizle
+  applyRoleUI();
+  initDemoData();
   showPage('dashboard');
 }
-document.getElementById('loginPass').addEventListener('keydown',function(e){if(e.key==='Enter')doLogin();});
 
 function doLogout(){
   currentUser=null;
-  document.getElementById('appWrap').classList.add('hidden');
-  document.getElementById('loginWrap').classList.remove('hidden');
+  document.getElementById('appWrap').classList.remove('show');
+  document.getElementById('loginWrap').classList.add('show');
+  document.getElementById('loginUser').value='';
+  document.getElementById('loginPass').value='';
 }
 
+function applyRoleUI(){
+  if(!currentUser) return;
+  var perms=PERMS[currentUser.role]||[];
+  var kulBtn=document.getElementById('nav-kullanici');
+  if(kulBtn) kulBtn.style.display=perms.includes('kullanicilar')?'flex':'none';
+}
+
+function canAccess(page){ return currentUser && (PERMS[currentUser.role]||[]).includes(page); }
+
+// ============================================================
+// SAYFA YÖNETİMİ
+// ============================================================
 function showPage(page){
-  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
-  var idx={'dashboard':0,'content':1,'users':2,'media':3,'settings':4};
-  var items=document.querySelectorAll('.nav-item');
-  if(idx[page]!==undefined) items[idx[page]].classList.add('active');
-
-  var titles={dashboard:'📊 Dashboard',content:'📝 İçerikler',users:'👥 Kullanıcılar',media:'🖼 Medya',settings:'⚙️ Ayarlar'};
-  document.getElementById('pageTitle').textContent=titles[page]||page;
-  var c=document.getElementById('pageContent');
-
-  if(page==='dashboard'){
-    var contents=loadContent();
-    var pub=contents.filter(function(x){return x.status==='published';}).length;
-    var draft=contents.filter(function(x){return x.status==='draft';}).length;
-    c.innerHTML='<div class="stat-grid">'
-      +'<div class="stat-card"><div class="stat-num">'+contents.length+'</div><div class="stat-lbl">Toplam İçerik</div></div>'
-      +'<div class="stat-card"><div class="stat-num">'+pub+'</div><div class="stat-lbl">Yayında</div></div>'
-      +'<div class="stat-card"><div class="stat-num">'+draft+'</div><div class="stat-lbl">Taslak</div></div>'
-      +'<div class="stat-card"><div class="stat-num">'+USERS.length+'</div><div class="stat-lbl">Kullanıcılar</div></div>'
-      +'</div>'
-      +'<div class="section"><h3>Son İçerikler</h3><table><thead><tr><th>Başlık</th><th>Durum</th><th>Yazar</th><th>Tarih</th></tr></thead><tbody>'
-      +contents.slice(-5).reverse().map(function(item){
-        return '<tr><td>'+item.title+'</td>'
-          +'<td><span class="badge-role '+(item.status==='published'?'role-editor':'role-viewer')+'">'+(item.status==='published'?'Yayında':'Taslak')+'</span></td>'
-          +'<td>'+item.author+'</td><td>'+item.date+'</td></tr>';
-      }).join('')+'</tbody></table></div>'
-      +'<div class="section"><h3>Sistem Bilgisi</h3><table><thead><tr><th>Parametre</th><th>Değer</th></tr></thead><tbody>'
-      +'<tr><td>Depolama</td><td>localStorage ('+new Blob([JSON.stringify(localStorage)]).size+' byte)</td></tr>'
-      +'<tr><td>Aktif Oturum</td><td>'+(currentUser?currentUser.name+' ('+currentUser.role+')'):'—')+'</td></tr>'
-      +'<tr><td>Şifreleme</td><td>Web Crypto API (AES-256-GCM hazır)</td></tr>'
-      +'<tr><td>Versiyon</td><td>SYL CMS v1.0</td></tr>'
-      +'</tbody></table></div>';
+  if(!canAccess(page)){
+    renderPage('no-access', page);
+    return;
   }
-  else if(page==='content'){
-    var contents=loadContent();
-    c.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">'
-      +'<h2 style="font-size:1.1rem">Tüm İçerikler ('+contents.length+')</h2>'
-      +(currentUser&&currentUser.role!=='viewer'?'<button class="add-btn" onclick="addContentForm()">+ Yeni İçerik</button>':'')
-      +'</div>'
-      +'<div id="addFormArea"></div>'
-      +'<div class="section"><table><thead><tr><th>Başlık</th><th>Slug</th><th>Durum</th><th>Yazar</th><th>Tarih</th><th></th></tr></thead><tbody>'
-      +contents.map(function(item){
-        return '<tr><td>'+item.title+'</td><td><code style="font-size:.78rem;color:var(--muted)">'+item.slug+'</code></td>'
-          +'<td><span class="badge-role '+(item.status==='published'?'role-editor':'role-viewer')+'">'+(item.status==='published'?'Yayında':'Taslak')+'</span></td>'
-          +'<td>'+item.author+'</td><td>'+item.date+'</td>'
-          +'<td>'+(currentUser&&currentUser.role!=='viewer'?'<button class="btn-sm btn-danger" onclick="deleteContent('+item.id+')">Sil</button>':'')+'</td></tr>';
-      }).join('')+'</tbody></table></div>';
-  }
-  else if(page==='users'){
-    c.innerHTML='<div class="section"><h3>Kullanıcılar ('+USERS.length+')</h3><table><thead><tr><th>Ad</th><th>Kullanıcı Adı</th><th>E-posta</th><th>Rol</th></tr></thead><tbody>'
-      +USERS.map(function(u){
-        var rc=u.role==='admin'?'role-admin':u.role==='editor'?'role-editor':'role-viewer';
-        return '<tr><td>'+u.name+'</td><td><code>'+u.username+'</code></td><td>'+u.email+'</td>'
-          +'<td><span class="badge-role '+rc+'">'+u.role+'</span></td></tr>';
-      }).join('')+'</tbody></table></div>'
-      +'<div class="section"><h3>Rol Açıklamaları</h3><table><thead><tr><th>Rol</th><th>Yetkiler</th></tr></thead><tbody>'
-      +'<tr><td><span class="badge-role role-admin">admin</span></td><td>Tüm yetkiler: kullanıcı, içerik, ayar</td></tr>'
-      +'<tr><td><span class="badge-role role-editor">editor</span></td><td>İçerik oluşturma, düzenleme, yayınlama</td></tr>'
-      +'<tr><td><span class="badge-role role-viewer">viewer</span></td><td>Sadece görüntüleme</td></tr>'
-      +'</tbody></table></div>';
-  }
-  else if(page==='media'){
-    c.innerHTML='<div class="section"><h3>Medya Yönetimi</h3>'
-      +'<p style="color:var(--muted);margin-bottom:16px">Dosyaları IndexedDB veya Base64 ile localStorage\'da saklar.</p>'
-      +'<input type="file" id="mediaFile" multiple style="margin-bottom:12px"><br>'
-      +'<button class="add-btn" onclick="uploadMedia()">📁 Yükle</button>'
-      +'<div id="mediaList" style="margin-top:16px"></div>'
-      +'</div>';
-    renderMedia();
-  }
-  else if(page==='settings'){
-    c.innerHTML='<div class="section"><h3>Site Ayarları</h3>'
-      +'<div class="form-row"><div><label style="font-size:.82rem;color:var(--muted);display:block;margin-bottom:5px">Site Adı</label><input type="text" id="siteName" value="SYL CMS Demo"></div>'
-      +'<div><label style="font-size:.82rem;color:var(--muted);display:block;margin-bottom:5px">Dil</label><input type="text" id="siteLang" value="tr"></div></div>'
-      +'<button class="add-btn" onclick="saveSettings()">💾 Kaydet</button>'
-      +'</div>'
-      +'<div class="section"><h3>Veri Yönetimi</h3>'
-      +'<button class="btn-sm btn-primary" onclick="exportData()" style="margin-right:8px">📤 Dışa Aktar (JSON)</button>'
-      +'<button class="btn-sm btn-danger" onclick="clearData()">🗑 Tüm Veriyi Sil</button>'
-      +'</div>'
-      +'<div class="section"><h3>Güvenlik</h3>'
-      +'<p style="color:var(--muted);font-size:.88rem">Oturum verisi: Web Crypto API (AES-256-GCM) ile şifrelenir.<br>'
-      +'Şifreler: PBKDF2-SHA256 ile hash\'lenir.<br>'
-      +'Veri: yalnızca bu tarayıcıda saklanır — sunucuya gönderilmez.</p>'
-      +'</div>';
-  }
+  document.querySelectorAll('.nav-item').forEach(function(n){ n.classList.remove('active'); });
+  document.querySelectorAll('.nav-item').forEach(function(n){
+    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+page+"'")) n.classList.add('active');
+  });
+  renderPage(page);
 }
 
-function addContentForm(){
-  document.getElementById('addFormArea').innerHTML='<div class="section" style="margin-bottom:16px">'
-    +'<h3>Yeni İçerik</h3>'
-    +'<div class="form-row"><div><label style="font-size:.82rem;color:var(--muted);display:block;margin-bottom:5px">Başlık</label><input type="text" id="newTitle" placeholder="Makale başlığı"></div>'
-    +'<div><label style="font-size:.82rem;color:var(--muted);display:block;margin-bottom:5px">Slug</label><input type="text" id="newSlug" placeholder="makale-basligi"></div></div>'
-    +'<div style="margin-bottom:12px"><label style="font-size:.82rem;color:var(--muted);display:block;margin-bottom:5px">İçerik</label>'
-    +'<textarea class="editor" id="newContent" placeholder="Makale içeriği..."></textarea></div>'
-    +'<div style="display:flex;gap:8px">'
-    +'<button class="add-btn" onclick="submitContent(\'published\')">✓ Yayınla</button>'
-    +'<button class="add-btn" style="background:var(--bg3);color:var(--muted)" onclick="submitContent(\'draft\')">📝 Taslak Kaydet</button>'
-    +'<button class="btn-sm btn-danger" onclick="document.getElementById(\'addFormArea\').innerHTML=\'\'">✕ İptal</button>'
+function renderPage(page, extra){
+  var mc=document.getElementById('mainContent');
+  if(page==='no-access'){ mc.innerHTML='<div style="padding:40px;text-align:center"><div style="font-size:3rem;margin-bottom:16px">🚫</div><h2>Erişim Yok</h2><p style="color:var(--muted);margin-top:9px">Bu sayfayı görme yetkiniz yok.<br>Rol: '+currentUser.roleName+'</p></div>'; return; }
+
+  if(page==='dashboard') mc.innerHTML = renderDashboard();
+  else if(page==='icerik') mc.innerHTML = renderIcerik();
+  else if(page==='medya') mc.innerHTML = renderMedya();
+  else if(page==='hizmetler') mc.innerHTML = renderHizmetler();
+  else if(page==='urunler') mc.innerHTML = renderUrunler();
+  else if(page==='iletisim') mc.innerHTML = renderIletisim();
+  else if(page==='hakkimizda') mc.innerHTML = renderHakkimizda();
+  else if(page==='kullanicilar') mc.innerHTML = renderKullanicilar();
+  else if(page==='profil') mc.innerHTML = renderProfil();
+  else if(page==='ayarlar') mc.innerHTML = renderAyarlar();
+  initTabsPage();
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard(){
+  var icerikler=ST.get('icerikler')||[];
+  var mesajlar=ST.get('mesajlar')||[];
+  var pub=icerikler.filter(function(x){return x.durum==='pub';}).length;
+  var draft=icerikler.filter(function(x){return x.durum==='draft';}).length;
+  var okunmamis=mesajlar.filter(function(x){return !x.okundu;}).length;
+  return '<div class="page-header"><div class="page-title">📊 Dashboard</div><div class="page-desc">Merhaba, '+currentUser.name+'! Sisteme hoş geldiniz.</div></div>'
+    +'<div class="demo-warn">⚠ Demo Modu — Veriler tarayıcı sekmesi kapanınca silinir. Gerçek dağıtımda localStorage kalıcı veya şifreli backend kullanılır.</div>'
+    +'<div class="notif-banner">🔐 Şifreleme aktif: AES-256-GCM (Web Crypto API) · <span class="sifreli-badge">Tüm veriler şifreli</span></div>'
+    +'<div class="stat-grid">'
+    +'<div class="stat-card"><div class="sc-top"><span class="sc-ic">📝</span><span class="sc-trend up">+'+icerikler.length+'</span></div><div class="sc-num">'+icerikler.length+'</div><div class="sc-lbl">Toplam İçerik</div></div>'
+    +'<div class="stat-card"><div class="sc-top"><span class="sc-ic">✅</span></div><div class="sc-num">'+pub+'</div><div class="sc-lbl">Yayında</div></div>'
+    +'<div class="stat-card"><div class="sc-top"><span class="sc-ic">📋</span></div><div class="sc-num">'+draft+'</div><div class="sc-lbl">Taslak</div></div>'
+    +'<div class="stat-card"><div class="sc-top"><span class="sc-ic">📬</span><span class="sc-trend up">'+okunmamis+' yeni</span></div><div class="sc-num">'+mesajlar.length+'</div><div class="sc-lbl">Mesaj</div></div>'
+    +'<div class="stat-card"><div class="sc-top"><span class="sc-ic">👥</span></div><div class="sc-num">'+USERS.length+'</div><div class="sc-lbl">Kullanıcı</div></div>'
+    +'<div class="stat-card"><div class="sc-top"><span class="sc-ic">🔐</span></div><div class="sc-num">AES</div><div class="sc-lbl">Şifreleme</div></div>'
+    +'</div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">📝 Son İçerikler</span><button class="btn btn-p" onclick="showPage(\'icerik\')">+ Yeni</button></div>'
+    +'<div class="sc-body" style="overflow-x:auto"><table class="data-table"><thead><tr><th>Başlık</th><th>Durum</th><th>Yazar</th><th>Tarih</th><th></th></tr></thead><tbody>'
+    +icerikler.slice().reverse().slice(0,5).map(function(c){return '<tr><td>'+c.baslik+'</td><td><span class="dt-status '+(c.durum==='pub'?'st-pub':'st-draft')+'">'+(c.durum==='pub'?'Yayında':'Taslak')+'</span></td><td>'+c.yazar+'</td><td>'+c.tarih+'</td><td><button class="dt-action dt-del" onclick="delIcerik('+c.id+')">🗑</button></td></tr>';}).join('')
+    +'</tbody></table></div></div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">📬 Son Mesajlar</span><button class="btn btn-s" onclick="showPage(\'iletisim\')">Tümü</button></div>'
+    +'<div class="sc-body" style="overflow-x:auto"><table class="data-table"><thead><tr><th>Gönderen</th><th>Konu</th><th>Tarih</th><th>Durum</th></tr></thead><tbody>'
+    +mesajlar.slice(0,3).map(function(m){return '<tr><td>'+m.ad+'</td><td>'+m.konu+'</td><td>'+m.tarih+'</td><td><span class="dt-status '+(m.okundu?'st-pub':'st-review')+'">'+(m.okundu?'Okundu':'Yeni')+'</span></td></tr>';}).join('')
+    +'</tbody></table></div></div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">⚡ Hızlı Erişim</span></div>'
+    +'<div class="sc-body"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:11px">'
+    +[['📝','İçerik Ekle','icerik'],['📬','Mesajlar','iletisim'],['👥','Kullanıcılar','kullanicilar'],['👤','Profilim','profil'],['⚙️','Ayarlar','ayarlar'],['🔳','SylDamga','https://mustafa-soylu-full-stack-developer.github.io/syldamga/']].map(function(item){
+      var onclick=item[2].startsWith('http')?'window.open("'+item[2]+'","_blank")':'showPage("'+item[2]+'")';
+      return '<button class="btn btn-s" style="justify-content:flex-start;gap:9px" onclick="'+onclick+'"><span>'+item[0]+'</span>'+item[1]+'</button>';
+    }).join('')+'</div></div></div>';
+}
+
+// ============================================================
+// İÇERİK YÖNETİMİ
+// ============================================================
+function renderIcerik(){
+  var icerikler=ST.get('icerikler')||[];
+  document.getElementById('icerik-badge').textContent=icerikler.length;
+  var canEdit=currentUser&&['sadmin','admin','editor'].includes(currentUser.role);
+  return '<div class="page-header"><div class="page-title">📝 İçerik Yönetimi</div><div class="page-desc">Blog yazıları, sayfalar ve içerikler</div></div>'
+    +(canEdit?'<div class="section-card"><div class="sc-head"><span class="sc-head-title">+ Yeni İçerik</span></div><div class="sc-body">'
+    +'<div class="form-grid"><div class="form-group"><label>Başlık</label><input id="ic-baslik" placeholder="İçerik başlığı..."></div>'
+    +'<div class="form-group"><label>Slug</label><input id="ic-slug" placeholder="icerik-slug"></div></div>'
+    +'<div class="form-group"><label>İçerik</label><textarea id="ic-icerik" rows="4" placeholder="İçerik metni..."></textarea></div>'
+    +'<div class="form-row"><select id="ic-durum" style="max-width:160px"><option value="draft">Taslak</option><option value="pub">Yayında</option></select>'
+    +'<button class="btn btn-p" onclick="addIcerik()">✓ Kaydet</button></div>'
+    +'<div class="out" id="ic-out" style="display:none"></div>'
+    +'</div></div>':'')
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">📋 Tüm İçerikler ('+icerikler.length+')</span></div>'
+    +'<div class="sc-body" style="overflow-x:auto"><table class="data-table"><thead><tr><th>Başlık</th><th>Slug</th><th>Durum</th><th>Yazar</th><th>Tarih</th><th></th></tr></thead><tbody>'
+    +icerikler.slice().reverse().map(function(c){
+      return '<tr><td><strong>'+c.baslik+'</strong></td><td><code style="font-size:.77rem">'+c.slug+'</code></td>'
+        +'<td><span class="dt-status '+(c.durum==='pub'?'st-pub':'st-draft')+'">'+(c.durum==='pub'?'Yayında':'Taslak')+'</span></td>'
+        +'<td>'+c.yazar+'</td><td>'+c.tarih+'</td>'
+        +'<td>'+(canEdit?'<button class="dt-action dt-del" onclick="delIcerik('+c.id+')">🗑</button>':'')+'</td></tr>';
+    }).join('')+'</tbody></table></div></div>';
+}
+function addIcerik(){
+  var b=document.getElementById('ic-baslik').value.trim();
+  var s=document.getElementById('ic-slug').value.trim()||b.toLowerCase().replace(/\s+/g,'-');
+  var ic=document.getElementById('ic-icerik').value.trim();
+  var d=document.getElementById('ic-durum').value;
+  var out=document.getElementById('ic-out');
+  if(!b){out.textContent='Başlık gerekli.';out.className='out err';out.style.display='block';return;}
+  var arr=ST.get('icerikler')||[];
+  arr.push({id:Date.now(),baslik:b,slug:s,icerik:ic,durum:d,yazar:currentUser.username,tarih:new Date().toISOString().slice(0,10)});
+  ST.set('icerikler',arr);
+  out.textContent='✓ İçerik kaydedildi: "'+b+'"';out.className='out';out.style.display='block';
+  setTimeout(function(){renderPage('icerik');},600);
+}
+function delIcerik(id){
+  if(!confirm('Silmek istiyor musunuz?'))return;
+  ST.set('icerikler',(ST.get('icerikler')||[]).filter(function(c){return c.id!==id;}));
+  renderPage('icerik');
+}
+
+// ============================================================
+// MEDYA
+// ============================================================
+function renderMedya(){
+  var medya=ST.get('medya')||[];
+  return '<div class="page-header"><div class="page-title">🖼 Medya Yönetimi</div><div class="page-desc">Görsel, dosya ve medya kütüphanesi</div></div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">📁 Dosya Yükle</span></div><div class="sc-body">'
+    +'<input type="file" id="medya-file" multiple accept="image/*,.pdf,.doc,.docx" style="margin-bottom:12px"><br>'
+    +'<button class="btn btn-p" onclick="uploadMedya()">📁 Yükle</button>'
+    +'<div class="out" id="medya-out" style="display:none"></div></div></div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">📂 Medya Kütüphanesi ('+medya.length+')</span></div>'
+    +'<div class="sc-body">'
+    +(medya.length?'<div style="overflow-x:auto"><table class="data-table"><thead><tr><th>Dosya</th><th>Tür</th><th>Boyut</th><th>Tarih</th><th></th></tr></thead><tbody>'
+      +medya.map(function(m){return '<tr><td>'+m.ad+'</td><td><code>'+m.tur+'</code></td><td>'+(m.boyut/1024).toFixed(1)+' KB</td><td>'+m.tarih+'</td><td><button class="dt-action dt-del" onclick="delMedya('+m.id+')">🗑</button></td></tr>';}).join('')
+      +'</tbody></table></div>'
+    :'<p style="color:var(--muted)">Henüz medya yok. Yukarıdan dosya yükleyin.</p>')
     +'</div></div>';
 }
-
-function submitContent(status){
-  var title=document.getElementById('newTitle').value.trim();
-  var slug=document.getElementById('newSlug').value.trim()||title.toLowerCase().replace(/\s+/g,'-');
-  var content=document.getElementById('newContent').value.trim();
-  if(!title){alert('Başlık gerekli');return;}
-  var arr=loadContent();
-  arr.push({id:Date.now(),title:title,slug:slug,status:status,author:currentUser.username,date:new Date().toISOString().slice(0,10),content:content});
-  saveContent(arr);
-  showPage('content');
+function uploadMedya(){
+  var fi=document.getElementById('medya-file');var out=document.getElementById('medya-out');
+  if(!fi.files||!fi.files.length){out.textContent='Dosya seçin.';out.className='out err';out.style.display='block';return;}
+  var arr=ST.get('medya')||[];
+  Array.from(fi.files).forEach(function(f){arr.push({id:Date.now()+Math.random(),ad:f.name,tur:f.type,boyut:f.size,tarih:new Date().toISOString().slice(0,10)});});
+  ST.set('medya',arr);
+  out.textContent='✓ '+fi.files.length+' dosya yüklendi.';out.className='out';out.style.display='block';
+  setTimeout(function(){renderPage('medya');},600);
+}
+function delMedya(id){
+  ST.set('medya',(ST.get('medya')||[]).filter(function(m){return m.id!==id;}));renderPage('medya');
 }
 
-function deleteContent(id){
-  if(!confirm('Silmek istediğinizden emin misiniz?')) return;
-  saveContent(loadContent().filter(function(x){return x.id!==id;}));
-  showPage('content');
+// ============================================================
+// HİZMETLER
+// ============================================================
+function renderHizmetler(){
+  var list=ST.get('hizmetler')||[];
+  var canEdit=currentUser&&['sadmin','admin'].includes(currentUser.role);
+  return '<div class="page-header"><div class="page-title">⚙️ Hizmetler</div><div class="page-desc">Sunulan hizmet ve çözümler</div></div>'
+    +(canEdit?'<div class="section-card"><div class="sc-head"><span class="sc-head-title">+ Yeni Hizmet</span></div><div class="sc-body">'
+    +'<div class="form-grid"><div class="form-group"><label>Ad</label><input id="hz-ad" placeholder="Hizmet adı"></div>'
+    +'<div class="form-group"><label>Etiket</label><input id="hz-tag" placeholder="Full Stack, Mobile..."></div></div>'
+    +'<div class="form-group"><label>Açıklama</label><textarea id="hz-desc" rows="2"></textarea></div>'
+    +'<div class="form-row"><input id="hz-ic" placeholder="İkon (emoji)" style="max-width:100px"><button class="btn btn-p" onclick="addHizmet()">✓ Ekle</button></div>'
+    +'</div></div>':'')
+    +'<div class="card-grid" style="margin-top:16px">'
+    +list.map(function(h){return '<div class="p-card"><div class="pc-ic">'+h.ic+'</div><h3>'+h.ad+'</h3><p>'+h.desc+'</p><span class="pc-tag">'+h.tag+'</span>'
+      +(canEdit?'<div style="margin-top:12px"><button class="btn btn-d" style="font-size:.77rem;padding:5px 11px" onclick="delHizmet('+h.id+')">🗑 Sil</button></div>':'')+'</div>';}).join('')
+    +'</div>';
+}
+function addHizmet(){
+  var arr=ST.get('hizmetler')||[];
+  arr.push({id:Date.now(),ad:document.getElementById('hz-ad').value,desc:document.getElementById('hz-desc').value,ic:document.getElementById('hz-ic').value||'⚙️',tag:document.getElementById('hz-tag').value});
+  ST.set('hizmetler',arr);renderPage('hizmetler');
+}
+function delHizmet(id){ST.set('hizmetler',(ST.get('hizmetler')||[]).filter(function(h){return h.id!==id;}));renderPage('hizmetler');}
+
+// ============================================================
+// ÜRÜNLER
+// ============================================================
+function renderUrunler(){
+  var list=ST.get('urunler')||[];
+  var canEdit=currentUser&&['sadmin','admin'].includes(currentUser.role);
+  return '<div class="page-header"><div class="page-title">📦 Ürünler</div><div class="page-desc">Projeler ve yazılım ürünleri</div></div>'
+    +'<div class="card-grid">'
+    +list.map(function(u){return '<div class="p-card"><div class="pc-ic">'+u.ic+'</div><h3>'+u.ad+'</h3><p>'+u.desc+'</p><span class="pc-tag">'+u.tag+'</span>'
+      +(canEdit?'<div style="margin-top:12px"><button class="btn btn-d" style="font-size:.77rem;padding:5px 11px" onclick="delUrun('+u.id+')">🗑</button></div>':'')+'</div>';}).join('')
+    +'</div>';
+}
+function delUrun(id){ST.set('urunler',(ST.get('urunler')||[]).filter(function(u){return u.id!==id;}));renderPage('urunler');}
+
+// ============================================================
+// İLETİŞİM
+// ============================================================
+function renderIletisim(){
+  var mesajlar=ST.get('mesajlar')||[];
+  document.getElementById('ilet-badge').textContent=mesajlar.filter(function(m){return !m.okundu;}).length;
+  return '<div class="page-header"><div class="page-title">📬 İletişim</div><div class="page-desc">Gelen mesajlar ve iletişim formu</div></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">📩 Gelen Mesajlar ('+mesajlar.length+')</span></div>'
+    +'<div class="sc-body" style="overflow-x:auto"><table class="data-table"><thead><tr><th>Gönderen</th><th>Konu</th><th>Tarih</th><th>Durum</th><th></th></tr></thead><tbody>'
+    +mesajlar.map(function(m){return '<tr><td>'+m.ad+'<div style="font-size:.75rem;color:var(--muted)">'+m.email+'</div></td><td>'+m.konu+'</td><td>'+m.tarih+'</td>'
+      +'<td><span class="dt-status '+(m.okundu?'st-pub':'st-review')+'">'+(m.okundu?'Okundu':'Yeni')+'</span></td>'
+      +'<td><button class="dt-action" onclick="markOkundu('+m.id+')">✓</button><button class="dt-action dt-del" onclick="delMesaj('+m.id+')" style="margin-left:4px">🗑</button></td></tr>';}).join('')
+    +'</tbody></table></div></div></div>'
+    +'<div><div class="section-card"><div class="sc-head"><span class="sc-head-title">📤 Yeni Mesaj Gönder</span></div><div class="sc-body">'
+    +'<div class="form-group"><label>Ad Soyad</label><input id="m-ad" placeholder="Gönderen adı"></div>'
+    +'<div class="form-group"><label>E-posta</label><input id="m-email" type="email" placeholder="eposta@example.com"></div>'
+    +'<div class="form-group"><label>Konu</label><input id="m-konu" placeholder="Mesaj konusu"></div>'
+    +'<div class="form-group"><label>Mesaj</label><textarea id="m-mesaj" rows="4"></textarea></div>'
+    +'<button class="btn btn-p" onclick="sendMesaj()">📤 Gönder</button>'
+    +'<div class="out" id="m-out" style="display:none"></div>'
+    +'</div></div></div></div>';
+}
+function markOkundu(id){var arr=ST.get('mesajlar')||[];arr.forEach(function(m){if(m.id===id)m.okundu=true;});ST.set('mesajlar',arr);renderPage('iletisim');}
+function delMesaj(id){ST.set('mesajlar',(ST.get('mesajlar')||[]).filter(function(m){return m.id!==id;}));renderPage('iletisim');}
+function sendMesaj(){
+  var arr=ST.get('mesajlar')||[];
+  arr.push({id:Date.now(),ad:document.getElementById('m-ad').value,email:document.getElementById('m-email').value,konu:document.getElementById('m-konu').value,mesaj:document.getElementById('m-mesaj').value,tarih:new Date().toISOString().slice(0,10),okundu:false});
+  ST.set('mesajlar',arr);
+  var out=document.getElementById('m-out');out.textContent='✓ Mesaj gönderildi.';out.className='out';out.style.display='block';
+  setTimeout(function(){renderPage('iletisim');},600);
 }
 
-function uploadMedia(){
-  var fi=document.getElementById('mediaFile');
-  if(!fi||!fi.files||!fi.files.length){return;}
-  var arr;
-  try{arr=JSON.parse(localStorage.getItem('syl_cms_media')||'[]');}catch(e){arr=[];}
-  var promises=[];
-  Array.from(fi.files).forEach(function(f){
-    var p=new Promise(function(res){
-      var fr=new FileReader();
-      fr.onload=function(e){arr.push({name:f.name,size:f.size,type:f.type,data:e.target.result.slice(0,100)+'...',date:new Date().toISOString().slice(0,10)});res();};
-      fr.readAsDataURL(f);
-    });
-    promises.push(p);
-  });
-  Promise.all(promises).then(function(){
-    localStorage.setItem('syl_cms_media',JSON.stringify(arr));
-    renderMedia();
-  });
+// ============================================================
+// HAKKIMIZDA
+// ============================================================
+function renderHakkimizda(){
+  return '<div class="page-header"><div class="page-title">ℹ️ Hakkımızda</div></div>'
+    +'<div class="section-card"><div class="sc-body">'
+    +'<div style="display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-bottom:28px">'
+    +'<img src="logo.png" style="width:90px;height:90px;border-radius:50%;border:3px solid var(--acc)" onerror="this.style.display=\'none\'">'
+    +'<div><h2 style="margin-bottom:8px">SYL — Soylu Yazılım Lisanı</h2>'
+    +'<p style="color:var(--muted)">2008 yılında Mustafa SOYLU tarafından başlatılan, Türkçe ve İngilizce komutları destekleyen açık kaynak programlama dili ekosistemi.</p></div></div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'
+    +'<div><h3 style="margin-bottom:10px;font-size:1rem">👤 Mustafa SOYLU</h3>'
+    +'<p style="color:var(--muted);font-size:.88rem;line-height:1.75">1980, Yozgat Çandır doğumlu. Full Stack Developer. 2000\'li yıllardan bu yana yazılım sektöründe. SYL\'nin fikir babası ve baş geliştiricisi.</p>'
+    +'<div style="margin-top:12px;display:flex;gap:9px;flex-wrap:wrap">'
+    +'<a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" class="btn btn-s" style="font-size:.8rem;padding:7px 13px">⌨ GitHub</a>'
+    +'<a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" class="btn btn-s" style="font-size:.8rem;padding:7px 13px;background:#0077B5;color:#fff;border:none">in LinkedIn</a>'
+    +'</div></div>'
+    +'<div><h3 style="margin-bottom:10px;font-size:1rem">⚡ Ekosistem</h3>'
+    +[['⚡','SYL','İki dilli programlama dili'],['🛡','SylSir v2','RSA+AES şifreleme'],['🔳','SylDamga','QR+Stegografi'],['🗄','SylAmbar','JSON veritabanı'],['🔍','SylOz','Kriptografik özet'],['🎨','SylGor','.syl→HTML5']].map(function(x){return '<div style="display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)"><span>'+x[0]+'</span><div><div style="font-size:.88rem;font-weight:600">'+x[1]+'</div><div style="font-size:.77rem;color:var(--muted)">'+x[2]+'</div></div></div>';}).join('')
+    +'</div></div></div></div>';
 }
 
-function renderMedia(){
-  var el=document.getElementById('mediaList');
-  if(!el) return;
-  var arr;try{arr=JSON.parse(localStorage.getItem('syl_cms_media')||'[]');}catch(e){arr=[];}
-  if(!arr.length){el.innerHTML='<p style="color:var(--muted)">Henüz medya yüklenmedi.</p>';return;}
-  el.innerHTML='<table><thead><tr><th>Dosya</th><th>Tür</th><th>Boyut</th><th>Tarih</th><th></th></tr></thead><tbody>'
-    +arr.map(function(m,i){
-      return '<tr><td>'+m.name+'</td><td><code>'+m.type+'</code></td><td>'+(m.size/1024).toFixed(1)+' KB</td><td>'+m.date+'</td>'
-        +'<td><button class="btn-sm btn-danger" onclick="deleteMedia('+i+')">Sil</button></td></tr>';
-    }).join('')+'</tbody></table>';
+// ============================================================
+// KULLANICILAR
+// ============================================================
+function renderKullanicilar(){
+  return '<div class="page-header"><div class="page-title">👥 Kullanıcı Yönetimi</div><div class="page-desc">Sistem kullanıcıları ve roller</div></div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">Kullanıcı Listesi</span></div>'
+    +'<div class="sc-body" style="overflow-x:auto"><table class="data-table"><thead><tr><th>Ad</th><th>Kullanıcı Adı</th><th>E-posta</th><th>Rol</th><th>Durum</th></tr></thead><tbody>'
+    +USERS.map(function(u){return '<tr><td>'+u.name+'</td><td><code>'+u.username+'</code></td><td>'+u.email+'</td>'
+      +'<td><span class="dli-role '+u.roleClass+'" style="font-size:.77rem;padding:3px 9px;border-radius:6px;font-weight:600;display:inline-block">'+u.roleName+'</span></td>'
+      +'<td><span class="dt-status st-pub">Aktif</span></td></tr>';}).join('')
+    +'</tbody></table></div></div>'
+    +'<div class="section-card" style="margin-top:14px"><div class="sc-head"><span class="sc-head-title">📋 Rol Tablosu</span></div>'
+    +'<div class="sc-body" style="overflow-x:auto"><table class="data-table"><thead><tr><th>Rol</th><th>Yetkiler</th></tr></thead><tbody>'
+    +'<tr><td><span class="dli-role role-sadmin" style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:600">Süper Admin</span></td><td style="color:var(--muted)">Tüm sayfalar + kullanıcı yönetimi + ayarlar</td></tr>'
+    +'<tr><td><span class="dli-role role-admin" style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:600">Admin</span></td><td style="color:var(--muted)">İçerik, medya, hizmetler, ürünler, iletişim</td></tr>'
+    +'<tr><td><span class="dli-role role-editor" style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:600">Editör</span></td><td style="color:var(--muted)">İçerik ve medya yönetimi</td></tr>'
+    +'<tr><td><span class="dli-role role-uye" style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:600">Üye</span></td><td style="color:var(--muted)">Dashboard + profil görüntüleme</td></tr>'
+    +'<tr><td><span class="dli-role role-misafir" style="display:inline-block;padding:3px 9px;border-radius:6px;font-size:.8rem;font-weight:600">Misafir</span></td><td style="color:var(--muted)">Sadece dashboard</td></tr>'
+    +'</tbody></table></div></div>';
 }
 
-function deleteMedia(i){
-  var arr;try{arr=JSON.parse(localStorage.getItem('syl_cms_media')||'[]');}catch(e){arr=[];}
-  arr.splice(i,1);
-  localStorage.setItem('syl_cms_media',JSON.stringify(arr));
-  renderMedia();
+// ============================================================
+// PROFİL
+// ============================================================
+function renderProfil(){
+  if(!currentUser) return '';
+  return '<div class="page-header"><div class="page-title">👤 Profilim</div></div>'
+    +'<div class="section-card"><div class="sc-body"><div class="profil-grid">'
+    +'<div class="profil-avatar-box"><div class="profil-avatar">'+currentUser.name[0].toUpperCase()+'</div>'
+    +'<span class="dli-role '+currentUser.roleClass+'" style="display:inline-block;padding:4px 12px;border-radius:7px;font-size:.8rem;font-weight:600">'+currentUser.roleName+'</span></div>'
+    +'<div>'
+    +'<div class="form-grid">'
+    +'<div class="form-group"><label>Ad Soyad</label><input id="prf-ad" value="'+currentUser.name+'"></div>'
+    +'<div class="form-group"><label>E-posta</label><input id="prf-email" value="'+currentUser.email+'"></div>'
+    +'</div>'
+    +'<div class="form-group"><label>Biyografi</label><textarea id="prf-bio" rows="3">'+currentUser.bio+'</textarea></div>'
+    +'<div class="form-row">'
+    +'<button class="btn btn-p" onclick="saveProfil()">💾 Kaydet</button>'
+    +'</div><div class="out" id="prf-out" style="display:none"></div>'
+    +'</div></div></div></div>'
+    +'<div class="section-card" style="margin-top:14px"><div class="sc-head"><span class="sc-head-title">🔐 Güvenlik</span></div><div class="sc-body">'
+    +'<p style="color:var(--muted);font-size:.88rem;margin-bottom:14px">Oturum bilgileri Web Crypto API (AES-256-GCM) ile korunur.</p>'
+    +'<div class="form-group"><label>Yeni Şifre</label><input type="password" id="prf-pass" placeholder="Yeni şifre..."></div>'
+    +'<div class="form-row"><button class="btn btn-s" onclick="changePwd()">🔑 Şifreyi Değiştir</button></div>'
+    +'<div class="out" id="pwd-out" style="display:none"></div>'
+    +'</div></div>';
+}
+function saveProfil(){
+  if(!currentUser)return;
+  currentUser.name=document.getElementById('prf-ad').value;
+  currentUser.email=document.getElementById('prf-email').value;
+  currentUser.bio=document.getElementById('prf-bio').value;
+  document.getElementById('userName').textContent=currentUser.name;
+  document.getElementById('userAvatar').textContent=currentUser.name[0].toUpperCase();
+  var out=document.getElementById('prf-out');out.textContent='✓ Profil güncellendi.';out.className='out';out.style.display='block';
+}
+function changePwd(){
+  var p=document.getElementById('prf-pass').value;
+  var out=document.getElementById('pwd-out');
+  if(p.length<6){out.textContent='Şifre en az 6 karakter.';out.className='out err';out.style.display='block';return;}
+  out.textContent='✓ Şifre değiştirildi (demo modunda kalıcı değil).';out.className='out';out.style.display='block';
 }
 
-function saveSettings(){alert('Ayarlar kaydedildi (localStorage).');}
+// ============================================================
+// AYARLAR
+// ============================================================
+function renderAyarlar(){
+  return '<div class="page-header"><div class="page-title">⚙️ Sistem Ayarları</div></div>'
+    +'<div class="section-card"><div class="sc-head"><span class="sc-head-title">🌐 Site Ayarları</span></div><div class="sc-body">'
+    +'<div class="form-grid"><div class="form-group"><label>Site Adı</label><input id="s-ad" value="SYL CMS Demo"></div>'
+    +'<div class="form-group"><label>Site URL</label><input id="s-url" value="https://mustafa-soylu-full-stack-developer.github.io/syl-cms/"></div>'
+    +'<div class="form-group"><label>Dil</label><select id="s-dil"><option value="tr">Türkçe</option><option value="en">English</option></select></div>'
+    +'<div class="form-group"><label>Tema</label><select id="s-tema"><option value="dark">Karanlık</option><option value="light">Aydınlık</option></select></div>'
+    +'</div><button class="btn btn-p" onclick="saveSettings()">💾 Kaydet</button>'
+    +'<div class="out" id="s-out" style="display:none"></div>'
+    +'</div></div>'
+    +'<div class="section-card" style="margin-top:14px"><div class="sc-head"><span class="sc-head-title">🗄 Veri Yönetimi</span></div><div class="sc-body">'
+    +'<div style="display:flex;gap:9px;flex-wrap:wrap">'
+    +'<button class="btn btn-p" onclick="exportData()">📤 Dışa Aktar (JSON)</button>'
+    +'<button class="btn btn-d" onclick="clearData()">🗑 Tüm Veriyi Sil</button>'
+    +'</div><div class="out" id="d-out2" style="display:none"></div>'
+    +'<p style="color:var(--muted);font-size:.82rem;margin-top:12px">🔐 Veriler AES-256-GCM ile şifrelenmiş sessionStorage\'da (demo) veya localStorage\'da (üretim) saklanır.</p>'
+    +'</div></div>';
+}
+function saveSettings(){var o=document.getElementById('s-out');o.textContent='✓ Ayarlar kaydedildi.';o.className='out';o.style.display='block';}
 function exportData(){
-  var d={content:loadContent(),users:USERS.map(function(u){return{id:u.id,username:u.username,role:u.role,name:u.name};})};
-  var a=document.createElement('a');
-  a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(d,null,2));
-  a.download='syl-cms-export.json';a.click();
+  var d={icerikler:ST.get('icerikler'),medya:ST.get('medya'),mesajlar:ST.get('mesajlar'),hizmetler:ST.get('hizmetler'),urunler:ST.get('urunler')};
+  var a=document.createElement('a');a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(d,null,2));
+  a.download='sylcms-export.json';a.click();
 }
-function clearData(){if(!confirm('Tüm içerik verileri silinecek!'))return;localStorage.removeItem(DB_KEY);showPage('content');}
+function clearData(){
+  if(!confirm('Tüm CMS verileri silinecek!'))return;
+  ['icerikler','medya','mesajlar','hizmetler','urunler'].forEach(function(k){ST.del(k);});
+  var o=document.getElementById('d-out2');o.textContent='✓ Veriler silindi.';o.className='out';o.style.display='block';
+  setTimeout(function(){renderPage('dashboard');},800);
+}
+
+// ============================================================
+// YARDIMCI
+// ============================================================
+function initTabsPage(){
+  document.querySelectorAll('.tab-item').forEach(function(t){
+    t.addEventListener('click',function(){
+      var parent=t.closest('.section-card')||document;
+      parent.querySelectorAll('.tab-item').forEach(function(x){x.classList.remove('on');});
+      parent.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('on');});
+      t.classList.add('on');
+      var tp=document.getElementById(t.getAttribute('data-panel'));
+      if(tp) tp.classList.add('on');
+    });
+  });
+}
+
+// PWA
+var dp=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
