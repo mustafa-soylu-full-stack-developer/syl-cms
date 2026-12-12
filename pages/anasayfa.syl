@@ -1,0 +1,25 @@
+SITE_ADI SYL CMS Demo
+TEMA karanlık
+ICON 🗂
+DILLER tr, en
+
+BASLIK SYL CMS ile Guclendirilmis Site
+
+LANG_BASLA tr
+METIN Bu site SYL CMS ile yonetilmektedir. Icerikler, medya ve sayfalar admin panelinden duzenlenebilir.
+LANG_BITIS
+
+LANG_BASLA en
+METIN This site is powered by SYL CMS. Content, media and pages can be edited from the admin panel.
+LANG_BITIS
+
+STAT_GRID_BASI
+STAT Surucu Yok | Statik hosting
+STAT AES-256-GCM | Sifreleme
+STAT MIT | Lisans
+STAT 20+ | Platform
+STAT_GRID_SONU
+
+DUGME Admin Paneli | /syl-cms/#admin | primary
+DUGME Demo | https://mustafa-soylu-full-stack-developer.github.io/syl-cms/ | secondary
+FOOTER
