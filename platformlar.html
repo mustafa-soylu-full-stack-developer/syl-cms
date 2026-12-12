@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="SYL CMS 25+ ücretsiz statik platformda çalışır: GitHub Pages, Netlify, Vercel, Cloudflare Pages. Sunucu olmadan admin paneli ve backend yönetimi.">
+<meta name="keywords" content="
+  static site cms, serverless cms, admin panel static site,
+  netlify admin panel, vercel cms, github pages backend,
+  cloudflare pages cms, statik sitede admin paneli,
+  sunucusuz cms, ücretsiz cms, static hosting cms,
+  SYL CMS, SylAmbar, SylSir, Mustafa SOYLU,
+  no server cms, jamstack cms, static backend,
+  netlify cms alternative, vercel cms alternative,
+  free cms hosting, static site management,
+  türkçe cms, açık kaynak cms, MIT lisanslı cms,
+  static site with login, static site with database
+">
+<meta name="author" content="Mustafa SOYLU">
+<meta property="og:title" content="SYL CMS — 25+ Ücretsiz Platformda Çalışan Statik CMS">
+<meta property="og:description" content="GitHub Pages, Netlify, Vercel ve 22 daha fazla platformda sunucu olmadan admin paneli ve içerik yönetimi.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#6366f1">
+<title>SYL CMS Platform Desteği — 25+ Ücretsiz Statik Hosting</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<style>
+:root{--bg:#08081a;--bg2:#0f0f28;--bg3:#16163a;--fg:#e2e8f8;--muted:#8892b4;
+  --acc:#6366f1;--acc2:#8b5cf6;--ok:#22c55e;--err:#ef4444;--border:#1e2060}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75}
+code,pre{font-family:'Cascadia Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:12px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;margin-bottom:11px}
+p{color:var(--muted);margin-bottom:12px;line-height:1.8}
+pre{background:var(--bg2);border:1px solid var(--border);border-radius:9px;
+  padding:12px 16px;overflow-x:auto;font-size:.83rem;line-height:1.6;color:#22c55e;margin:10px 0}
+/* topbar */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(8,8,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1180px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--fg)}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navl{color:var(--muted);font-size:.88rem;padding:6px 12px;border-radius:8px;text-decoration:none;border:1px solid transparent;transition:all .15s}
+.navl:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
+/* hero */
+.hero{padding:60px 0 48px;background:radial-gradient(600px 300px at 20% 30%,rgba(99,102,241,.1),transparent)}
+.hero-lead{font-size:1.1rem;color:var(--muted);margin-bottom:20px;max-width:720px}
+.badge-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.pill{background:var(--bg3);border:1px solid var(--border);border-radius:99px;padding:4px 13px;font-size:.79rem;color:var(--muted)}
+/* lang toggle */
+.lang-toggle{display:flex;gap:8px;margin-bottom:28px}
+.lt-btn{padding:8px 16px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);color:var(--muted);cursor:pointer;font-size:.88rem;transition:all .15s}
+.lt-btn.active{background:rgba(99,102,241,.14);border-color:var(--acc);color:var(--acc)}
+/* filter bar */
+.filter-bar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:28px;padding:16px;background:var(--bg2);border:1px solid var(--border);border-radius:12px}
+.filter-btn{padding:7px 15px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);color:var(--muted);cursor:pointer;font-size:.84rem;transition:all .15s}
+.filter-btn:hover{border-color:var(--acc);color:var(--acc)}
+.filter-btn.on{background:rgba(99,102,241,.14);border-color:var(--acc);color:var(--acc)}
+/* arama */
+.search-wrap{margin-bottom:24px}
+.search-wrap input{width:100%;background:var(--bg2);border:1px solid var(--border);color:var(--fg);padding:12px 16px;border-radius:11px;font-size:.95rem;outline:none}
+.search-wrap input:focus{border-color:var(--acc)}
+/* platform grid */
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:18px;margin-bottom:36px}
+@media(max-width:780px){.platform-grid{grid-template-columns:1fr}}
+.p-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:22px;transition:border-color .2s,transform .2s;position:relative}
+.p-card:hover{border-color:rgba(99,102,241,.4);transform:translateY(-3px)}
+.pc-header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pc-name{font-size:1.02rem;font-weight:700}
+.pc-sub code{font-size:.78rem;color:var(--acc);background:rgba(99,102,241,.1);padding:2px 7px;border-radius:5px}
+.pc-free{font-size:.72rem;padding:3px 8px;border-radius:6px;background:rgba(34,197,94,.12);color:var(--ok);font-weight:600}
+.pc-speed{font-size:.72rem;padding:3px 8px;border-radius:6px;background:rgba(99,102,241,.1);color:var(--acc)}
+.pc-desc p{font-size:.9rem;margin-bottom:0}
+.pc-deploy{margin:12px 0}
+.pc-deploy-label{font-size:.75rem;color:var(--muted);margin-bottom:4px}
+.pc-deploy pre{font-size:.78rem;padding:9px 12px;margin:0}
+.pc-cms-note{font-size:.78rem;color:var(--ok);background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.2);border-radius:7px;padding:6px 11px;margin:10px 0}
+.pc-link{display:inline-flex;align-items:center;gap:5px;font-size:.84rem;color:var(--acc);text-decoration:none;padding:6px 13px;border:1px solid rgba(99,102,241,.3);border-radius:7px;transition:background .15s}
+.pc-link:hover{background:rgba(99,102,241,.1);text-decoration:none}
+/* SEO bölümleri */
+.seo-block{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:28px;margin:28px 0}
+.seo-block h2{margin-bottom:16px}
+.seo-block p{max-width:860px}
+.qa-item{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.qa-item:last-child{border-bottom:none}
+.qa-q{font-weight:700;color:var(--fg);margin-bottom:8px;font-size:.97rem}
+.qa-a{color:var(--muted);font-size:.93rem;line-height:1.75}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.stat{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:16px;text-align:center}
+.stat .num{font-size:1.8rem;font-weight:800;color:var(--acc);font-family:monospace}
+.stat .lbl{font-size:.78rem;color:var(--muted);margin-top:3px}
+/* footer */
+footer{border-top:1px solid var(--border);padding:40px 0 32px;background:var(--bg2);margin-top:0}
+.foot-inner{max-width:1180px;margin:0 auto;padding:0 24px;text-align:center}
+.foot-note{font-size:.85rem;color:var(--muted)}
+.foot-dev{font-size:.82rem;color:var(--muted);margin-top:8px}
+.foot-dev a{color:var(--acc)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html">
+      <img src="logo.png" alt="SYL CMS Logo" onerror="this.style.display='none'">
+      SYL CMS
+    </a>
+    <nav class="navlinks">
+      <a class="navl" href="index.html">Ana Sayfa</a>
+      <a class="navl" href="platformlar.html">Platformlar</a>
+      <a class="navl" href="kurulum.html">Kurulum</a>
+      <a class="navl" href="hakkimizda.html">Hakkimizda</a>
+      <a class="navl" href="iletisim.html">Iletisim</a>
+    </nav>
+  </div>
+</header>
+
+<div style="padding:52px 0 36px;background:radial-gradient(600px 300px at 20% 30%,rgba(99,102,241,.1),transparent)">
+  <div class="container">
+    <h1>25+ Ücretsiz Platformda Admin Paneli & Backend</h1>
+    <p class="hero-lead">SYL CMS, GitHub Pages'tan IPFS'e kadar 25'ten fazla ücretsiz statik hosting platformunda sunucu olmadan tam çalışan admin paneli ve içerik yönetimi sunar.</p>
+    <div class="badge-row">
+      <span class="pill">25+ Platform</span>
+      <span class="pill">Sunucu Yok</span>
+      <span class="pill">Admin Paneli</span>
+      <span class="pill">AES-256-GCM Şifreli</span>
+      <span class="pill">Rol Tabanlı Yetki</span>
+      <span class="pill">MIT Lisansı</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">25+</div><div class="lbl">Desteklenen Platform</div></div>
+      <div class="stat"><div class="num">0₺</div><div class="lbl">Hosting Maliyeti</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">Kullanıcı Rolü</div></div>
+      <div class="stat"><div class="num">AES</div><div class="lbl">256-GCM Şifreleme</div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+
+    <!-- Dil Toggle -->
+    <div class="lang-toggle">
+      <button class="lt-btn active" id="btn-tr" onclick="setLang('tr')">Türkçe</button>
+      <button class="lt-btn" id="btn-en" onclick="setLang('en')">English</button>
+    </div>
+
+    <!-- Arama -->
+    <div class="search-wrap">
+      <input type="text" id="search" placeholder="Platform ara... (Netlify, Vercel, GitHub...)"
+             oninput="filterPlatforms()">
+    </div>
+
+    <!-- Hızlı Filtre -->
+    <div class="filter-bar">
+      <span style="font-size:.82rem;color:var(--muted);align-self:center">Hız:</span>
+      <button class="filter-btn on" onclick="filterBySpeed('')">Tümü</button>
+      <button class="filter-btn" onclick="filterBySpeed('En Hızlı')">En Hızlı</button>
+      <button class="filter-btn" onclick="filterBySpeed('Çok Hızlı')">Çok Hızlı</button>
+      <button class="filter-btn" onclick="filterBySpeed('Hızlı')">Hızlı</button>
+    </div>
+
+    <!-- Platform Grid -->
+    <div class="platform-grid" id="platform-grid">
+      
+  <div class="p-card" id="p0">
+    <div class="pc-header">
+      <div class="pc-name">GitHub Pages</div>
+      <div class="pc-sub"><code>kullanici.github.io</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">GitHub deposundan sıfır ek yapılandırma ile yayınlayın. SYL CMS'i doğrudan repoya push edin, otomatik yayınlanır.</p>
+      <p class="pc-en" style="display:none">Deploy directly from your GitHub repository with zero extra configuration. Push SYL CMS to your repo, it goes live automatically.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre>git push origin main</pre>
+    </div>
+    <div class="pc-cms-note">Admin paneli: kullanici.github.io/syl-cms — giriş: admin/syl2024</div>
+    <a href="https://pages.github.com" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p1">
+    <div class="pc-header">
+      <div class="pc-name">Netlify</div>
+      <div class="pc-sub"><code>site-adi.netlify.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Çok Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Klasörü sürükleyip bırakın, saniyeler içinde yayında. Form desteği, CDN, anlık önizleme. SYL CMS tam çalışır.</p>
+      <p class="pc-en" style="display:none">Drag and drop your folder, live in seconds. Form support, CDN, instant previews. SYL CMS works fully.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># CLI ile:
+npm install -g netlify-cli
+netlify deploy --prod --dir .</pre>
+    </div>
+    <div class="pc-cms-note">site-adi.netlify.app/syl-cms — admin, editor, uye rolleri</div>
+    <a href="https://netlify.com" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p2">
+    <div class="pc-header">
+      <div class="pc-name">Vercel</div>
+      <div class="pc-sub"><code>site-adi.vercel.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Çok Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">GitHub ile anlık önizleme. Her commit'te otomatik deploy. SYL CMS admin paneli Vercel'de tam çalışır.</p>
+      <p class="pc-en" style="display:none">Instant preview with GitHub. Automatic deploy on every commit. SYL CMS admin panel works fully on Vercel.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre>npm install -g vercel
+vercel --prod</pre>
+    </div>
+    <div class="pc-cms-note">site-adi.vercel.app — tüm CMS özellikleri aktif</div>
+    <a href="https://vercel.com" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p3">
+    <div class="pc-header">
+      <div class="pc-name">Cloudflare Pages</div>
+      <div class="pc-sub"><code>site-adi.pages.dev</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">En Hızlı (Edge CDN)</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Cloudflare'ın küresel edge ağı ile en hızlı yükleme. Sınırsız bant genişliği. SYL CMS'in AES şifrelemesi tam çalışır.</p>
+      <p class="pc-en" style="display:none">Fastest loading with Cloudflare's global edge network. Unlimited bandwidth. SYL CMS AES encryption works fully.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># GitHub'a bağla ve otomatik deploy</pre>
+    </div>
+    <div class="pc-cms-note">site-adi.pages.dev — dünya geneli CDN ile ultra hızlı</div>
+    <a href="https://pages.cloudflare.com" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p4">
+    <div class="pc-header">
+      <div class="pc-name">Firebase Hosting</div>
+      <div class="pc-sub"><code>site-adi.web.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Google altyapısı. Firebase servisleriyle genişletilebilir. SYL CMS başlangıç noktası olarak kullanın.</p>
+      <p class="pc-en" style="display:none">Google infrastructure. Extendable with Firebase services. Use SYL CMS as your starting point.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre>npm install -g firebase-tools
+firebase deploy</pre>
+    </div>
+    <div class="pc-cms-note">site-adi.web.app — Firebase Analytics entegrasyonu mümkün</div>
+    <a href="https://firebase.google.com/products/hosting" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p5">
+    <div class="pc-header">
+      <div class="pc-name">Render</div>
+      <div class="pc-sub"><code>site-adi.onrender.com</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Statik siteler tamamen ücretsiz ve sınırsız. Git push ile otomatik deploy. SYL CMS tam çalışır.</p>
+      <p class="pc-en" style="display:none">Static sites completely free and unlimited. Auto deploy with git push. SYL CMS works fully.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># GitHub/GitLab bağla → Static Site seç → build komutu yok</pre>
+    </div>
+    <div class="pc-cms-note">site-adi.onrender.com — ücretsiz SSL dahil</div>
+    <a href="https://render.com" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p6">
+    <div class="pc-header">
+      <div class="pc-name">Surge.sh</div>
+      <div class="pc-sub"><code>site-adi.surge.sh</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Terminal'den tek komutla saniyeler içinde yayın. Özel domain desteği var. Geliştiriciler için ideal.</p>
+      <p class="pc-en" style="display:none">Live in seconds with one terminal command. Custom domain support. Ideal for developers.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre>npm install -g surge
+cd syl-cms && surge</pre>
+    </div>
+    <div class="pc-cms-note">site-adi.surge.sh — 'surge --domain ozel-adim.com' ile özel domain</div>
+    <a href="https://surge.sh" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p7">
+    <div class="pc-header">
+      <div class="pc-name">GitLab Pages</div>
+      <div class="pc-sub"><code>kullanici.gitlab.io</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Orta</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">GitLab CI/CD ile otomatik deploy. Özel domain, SSL dahil. SYL CMS GitLab'da tam çalışır.</p>
+      <p class="pc-en" style="display:none">Auto deploy with GitLab CI/CD. Custom domain, SSL included. SYL CMS works fully on GitLab.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># .gitlab-ci.yml ekle
+pages:
+  script:
+    - echo 'deploy'
+  artifacts:
+    paths:
+      - public</pre>
+    </div>
+    <div class="pc-cms-note">kullanici.gitlab.io/syl-cms — GitLab CI entegrasyonu</div>
+    <a href="https://docs.gitlab.com/ee/user/project/pages/" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p8">
+    <div class="pc-header">
+      <div class="pc-name">Codeberg Pages</div>
+      <div class="pc-sub"><code>kullanici.codeberg.page</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Orta</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Açık kaynak odaklı Gitea platformu. Gizlilik öncelikli. SYL CMS ile mükemmel uyum.</p>
+      <p class="pc-en" style="display:none">Open source focused Gitea platform. Privacy-first. Perfect compatibility with SYL CMS.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># Codeberg'e push et, Pages otomatik aktif olur</pre>
+    </div>
+    <div class="pc-cms-note">Gizlilik öncelikli kullanıcılar için ideal</div>
+    <a href="https://codeberg.page" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p9">
+    <div class="pc-header">
+      <div class="pc-name">Fleek</div>
+      <div class="pc-sub"><code>site-adi.on.fleek.co</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">IPFS ve blockchain altyapısıyla merkeziyetsiz hosting. Sansürsüz. SYL CMS tam çalışır.</p>
+      <p class="pc-en" style="display:none">Decentralized hosting with IPFS and blockchain. Censorship resistant. SYL CMS works fully.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># Fleek dashboard'dan GitHub bağla</pre>
+    </div>
+    <div class="pc-cms-note">Merkeziyetsiz, kalıcı içerik depolama</div>
+    <a href="https://fleek.co" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p10">
+    <div class="pc-header">
+      <div class="pc-name">Deno Deploy</div>
+      <div class="pc-sub"><code>site-adi.deno.dev</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Çok Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Deno runtime ile edge computing. GitHub Actions entegrasyonu. Statik dosyalar hızla servis edilir.</p>
+      <p class="pc-en" style="display:none">Edge computing with Deno runtime. GitHub Actions integration. Static files served blazingly fast.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># GitHub Actions ile otomatik deploy</pre>
+    </div>
+    <div class="pc-cms-note">Edge functions ile gelişmiş özellikler eklenebilir</div>
+    <a href="https://deno.com/deploy" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p11">
+    <div class="pc-header">
+      <div class="pc-name">Netlify Drop</div>
+      <div class="pc-sub"><code>rastgele-ad.netlify.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Çok Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">CLI veya hesap olmadan, sadece tarayıcıda sürükle-bırak ile anında yayın. Test için idealdir.</p>
+      <p class="pc-en" style="display:none">Instant deployment by drag-and-drop in browser only, no CLI or account needed. Ideal for testing.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># Tarayıcıda app.netlify.com/drop adresine klasörü sürükle</pre>
+    </div>
+    <div class="pc-cms-note">Hızlı demo ve test ortamı için</div>
+    <a href="https://app.netlify.com/drop" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p12">
+    <div class="pc-header">
+      <div class="pc-name">AWS Amplify</div>
+      <div class="pc-sub"><code>id.cloudfront.net</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">En Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">AWS CloudFront CDN ile global dağıtım. Ücretsiz katman mevcut. SYL CMS production ortamı için.</p>
+      <p class="pc-en" style="display:none">Global distribution with AWS CloudFront CDN. Free tier available. For SYL CMS production environments.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># AWS Console → Amplify → GitHub bağla</pre>
+    </div>
+    <div class="pc-cms-note">Enterprise düzey altyapı, ücretsiz katman</div>
+    <a href="https://aws.amazon.com/amplify/hosting/" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p13">
+    <div class="pc-header">
+      <div class="pc-name">Azure Static Web Apps</div>
+      <div class="pc-sub"><code>site-adi.azurestaticapps.net</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Microsoft Azure altyapısı. GitHub Actions ile otomatik CI/CD. Ücretsiz plan SYL CMS için yeterli.</p>
+      <p class="pc-en" style="display:none">Microsoft Azure infrastructure. Automatic CI/CD with GitHub Actions. Free plan sufficient for SYL CMS.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># VS Code Azure extension veya GitHub Actions</pre>
+    </div>
+    <div class="pc-cms-note">Azure Active Directory ile kimlik doğrulama eklenebilir</div>
+    <a href="https://azure.microsoft.com/en-us/products/app-service/static" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p14">
+    <div class="pc-header">
+      <div class="pc-name">DigitalOcean App Platform</div>
+      <div class="pc-sub"><code>site-adi.ondigitalocean.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Statik siteler için ücretsiz plan. GitHub entegrasyonu. SYL CMS tam çalışır, ölçeklenebilir.</p>
+      <p class="pc-en" style="display:none">Free plan for static sites. GitHub integration. SYL CMS works fully and is scalable.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># DigitalOcean dashboard → Apps → GitHub bağla</pre>
+    </div>
+    <div class="pc-cms-note">Droplet'e geçiş kolay — ileride sunucu eklenebilir</div>
+    <a href="https://www.digitalocean.com/products/app-platform" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p15">
+    <div class="pc-header">
+      <div class="pc-name">Neocities</div>
+      <div class="pc-sub"><code>kullanici.neocities.org</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Orta</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Klasik web hosting ruhu. Basit dosya yükleme. Küçük projeler ve kişisel siteler için SYL CMS idealdir.</p>
+      <p class="pc-en" style="display:none">Classic web hosting spirit. Simple file upload. SYL CMS is ideal for small projects and personal sites.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># Web arayüzünden dosya yükle veya Neocities CLI kullan</pre>
+    </div>
+    <div class="pc-cms-note">Topluluk odaklı, kişisel projeler için</div>
+    <a href="https://neocities.org" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p16">
+    <div class="pc-header">
+      <div class="pc-name">Tiiny Host</div>
+      <div class="pc-sub"><code>site-adi.tiiny.site</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Orta</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">ZIP dosyasını yükle, anında canlı. Kod bilgisi gerektirmez. SYL CMS demosu için mükemmel.</p>
+      <p class="pc-en" style="display:none">Upload a ZIP file, instantly live. No code knowledge needed. Perfect for SYL CMS demos.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># syl-cms klasörünü zip yap → tiiny.host'a yükle</pre>
+    </div>
+    <div class="pc-cms-note">Müşteri demoları için ideal — hızlı paylaşım</div>
+    <a href="https://tiiny.host" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p17">
+    <div class="pc-header">
+      <div class="pc-name">Vercel + GitHub Student</div>
+      <div class="pc-sub"><code>site-adi.vercel.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Çok Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">GitHub Student Pack ile Pro özellikler ücretsiz. Öğrenciler için SYL CMS projelerini geliştirmenin en iyi yolu.</p>
+      <p class="pc-en" style="display:none">Pro features free with GitHub Student Pack. Best way to develop SYL CMS projects for students.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre>vercel --prod</pre>
+    </div>
+    <div class="pc-cms-note">Öğrenci projelerinde Pro özellikler ücretsiz</div>
+    <a href="https://vercel.com/github-students" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p18">
+    <div class="pc-header">
+      <div class="pc-name">Railway</div>
+      <div class="pc-sub"><code>site-adi.up.railway.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Statik siteler için ücretsiz. İleride veritabanı veya backend eklemek isteyenler için kolay geçiş.</p>
+      <p class="pc-en" style="display:none">Free for static sites. Easy transition for those who want to add a database or backend later.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># GitHub bağla → Static seç → Deploy</pre>
+    </div>
+    <div class="pc-cms-note">Büyüme planı: static → backend geçişi kolay</div>
+    <a href="https://railway.app" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p19">
+    <div class="pc-header">
+      <div class="pc-name">Stormkit</div>
+      <div class="pc-sub"><code>site-adi.stormkit.dev</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">A/B test ve feature flag desteğiyle güçlü deployment. SYL CMS farklı versiyonlarını test edin.</p>
+      <p class="pc-en" style="display:none">Powerful deployment with A/B testing and feature flags. Test different versions of SYL CMS.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># GitHub bağla → Stormkit dashboard</pre>
+    </div>
+    <div class="pc-cms-note">A/B testing ile CMS versiyonlarını karşılaştırın</div>
+    <a href="https://stormkit.io" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p20">
+    <div class="pc-header">
+      <div class="pc-name">Kinsta Static Hosting</div>
+      <div class="pc-sub"><code>site-adi.kinsta.app</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Çok Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">100 ücretsiz statik site. Cloudflare CDN entegrasyonu. SYL CMS için premium altyapı ücretsiz.</p>
+      <p class="pc-en" style="display:none">100 free static sites. Cloudflare CDN integration. Premium infrastructure free for SYL CMS.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># GitHub/GitLab/Bitbucket bağla</pre>
+    </div>
+    <div class="pc-cms-note">100 adet ücretsiz site — portfolyo için ideal</div>
+    <a href="https://kinsta.com/static-site-hosting/" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p21">
+    <div class="pc-header">
+      <div class="pc-name">Hostman</div>
+      <div class="pc-sub"><code>site-adi.hostman.site</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Ücretsiz statik hosting. Git entegrasyonu ve SSL dahil. SYL CMS için sıfır yapılandırma.</p>
+      <p class="pc-en" style="display:none">Free static hosting. Git integration and SSL included. Zero configuration for SYL CMS.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># GitHub bağla → otomatik deploy</pre>
+    </div>
+    <div class="pc-cms-note">SSL + CDN ücretsiz dahil</div>
+    <a href="https://hostman.com" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p22">
+    <div class="pc-header">
+      <div class="pc-name">Cloudflare R2 + Pages</div>
+      <div class="pc-sub"><code>site-adi.pages.dev</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">En Hızlı</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">R2 object storage + Pages kombinasyonu. SYL CMS medya dosyaları R2'da, site Pages'da. Güçlü mimari.</p>
+      <p class="pc-en" style="display:none">R2 object storage + Pages combination. SYL CMS media in R2, site on Pages. Powerful architecture.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># wrangler CLI + Pages</pre>
+    </div>
+    <div class="pc-cms-note">Medya dosyaları + statik site — tam stack</div>
+    <a href="https://developers.cloudflare.com/r2/" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p23">
+    <div class="pc-header">
+      <div class="pc-name">Deta Space</div>
+      <div class="pc-sub"><code>app.deta.space</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Orta</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Kişisel bulut platformu. Her uygulama izole. SYL CMS'i kişisel bulutunuzda çalıştırın.</p>
+      <p class="pc-en" style="display:none">Personal cloud platform. Each app is isolated. Run SYL CMS in your personal cloud.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre># space CLI ile deploy</pre>
+    </div>
+    <div class="pc-cms-note">Kişisel bulut — tam izolasyon</div>
+    <a href="https://deta.space" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+  <div class="p-card" id="p24">
+    <div class="pc-header">
+      <div class="pc-name">IPFS (Pinata/Web3.Storage)</div>
+      <div class="pc-sub"><code>ipfs.io/ipfs/HASH</code></div>
+      <span class="pc-free">Ücretsiz</span>
+      <span class="pc-speed">Değişken</span>
+    </div>
+    <div class="pc-desc">
+      <p class="pc-tr">Merkeziyetsiz, sansürsüz, kalıcı web. SYL CMS'i blockchain'e pin'leyin — kimse silemez.</p>
+      <p class="pc-en" style="display:none">Decentralized, censorship-resistant, permanent web. Pin SYL CMS to blockchain — no one can delete it.</p>
+    </div>
+    <div class="pc-deploy">
+      <div class="pc-deploy-label">Deploy Komutu:</div>
+      <pre>npx pinata-upload ./syl-cms</pre>
+    </div>
+    <div class="pc-cms-note">Kalıcı ve sansürsüz içerik depolama</div>
+    <a href="https://www.pinata.cloud" class="pc-link" target="_blank" rel="noopener">Platforma Git →</a>
+  </div>
+    </div>
+
+    <!-- SEO: Türkçe içerik -->
+    <div class="seo-block" id="seo-tr">
+      <h2>Statik Sitede Admin Paneli Nasıl Çalışır?</h2>
+      <p>Geleneksel yaklaşımda admin paneli için PHP, MySQL ve özel bir sunucu gerekir. SYL CMS bu anlayışı tersine çeviriyor: <strong>sunucu olmadan, ücretsiz statik platformlarda tam çalışan admin paneli ve backend.</strong></p>
+      <p>Teknik altyapı:</p>
+      <ul style="padding-left:20px;color:var(--muted);line-height:1.9;margin-bottom:16px">
+        <li><strong style="color:var(--fg)">SylAmbar</strong> — JSON belge veritabanı (localStorage/IndexedDB tabanlı)</li>
+        <li><strong style="color:var(--fg)">SylSir v2</strong> — AES-256-GCM ile tarayıcıda şifreli oturum yönetimi</li>
+        <li><strong style="color:var(--fg)">SylOz</strong> — SHA-256 ile veri bütünlüğü doğrulama</li>
+        <li><strong style="color:var(--fg)">Web Crypto API</strong> — tüm şifreleme tarayıcıda gerçekleşir, sunucuya veri gitmez</li>
+        <li><strong style="color:var(--fg)">Service Worker</strong> — internetsiz çalışma, PWA</li>
+      </ul>
+
+      <div class="qa-item">
+        <div class="qa-q">Netlify'da admin paneli ve backend nasıl çalıştırılır?</div>
+        <div class="qa-a">SYL CMS'i Netlify'a yükleyin: <code>netlify deploy --prod --dir .</code> — Hepsi bu. Admin paneli <code>site-adi.netlify.app</code> adresinde anında aktif olur. Giriş: admin/syl2024. İçerik yönetimi, kullanıcı rolleri, medya — hepsi çalışır. Sunucu kurmanıza gerek yok.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">GitHub Pages'ta ücretsiz admin paneli nasıl açılır?</div>
+        <div class="qa-a">SYL CMS reposunu fork edin → Settings → Pages → main branch'i seçin → Otomatik yayınlanır. <code>kullanici.github.io/syl-cms</code> adresinde tam çalışan admin paneli hazır. Yıllık 0₺.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Vercel'de statik sitede backend kurulumu?</div>
+        <div class="qa-a"><code>vercel --prod</code> komutuyla saniyeler içinde canlıya alın. SYL CMS'in AES-256-GCM tabanlı güvenlik katmanı Vercel'de tam çalışır. 5 kullanıcı rolü, içerik yönetimi, medya — sıfır sunucu maliyeti.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">Cloudflare Pages'ta CMS nasıl kurulur?</div>
+        <div class="qa-a">GitHub reposunu Cloudflare Pages'a bağlayın. Build komutu yok, sadece klasör kökü. Cloudflare'ın edge CDN'i ile dünya genelinde ultra hızlı yükleme. SYL CMS tam çalışır.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">SYL CMS'i kendi sunucuma kurmak istiyorum?</div>
+        <div class="qa-a">Statik dosyaları herhangi bir HTTP sunucusuna kopyalayın: <code>cp -r syl-cms/ /var/www/html/</code> — Apache, Nginx, Caddy hepsiyle çalışır. Veya Python ile test: <code>python -m http.server 8080</code>.</div>
+      </div>
+    </div>
+
+    <!-- SEO: English content -->
+    <div class="seo-block" id="seo-en" style="display:none">
+      <h2>How Does an Admin Panel Work on a Static Site?</h2>
+      <p>Traditional approach requires PHP, MySQL and a dedicated server for an admin panel. SYL CMS reverses this: <strong>a fully functional admin panel and backend on free static platforms, without a server.</strong></p>
+      <p>Technical stack:</p>
+      <ul style="padding-left:20px;color:var(--muted);line-height:1.9;margin-bottom:16px">
+        <li><strong style="color:var(--fg)">SylAmbar</strong> — JSON document database (localStorage/IndexedDB based)</li>
+        <li><strong style="color:var(--fg)">SylSir v2</strong> — AES-256-GCM encrypted session management in browser</li>
+        <li><strong style="color:var(--fg)">SylOz</strong> — Data integrity verification with SHA-256</li>
+        <li><strong style="color:var(--fg)">Web Crypto API</strong> — All encryption in browser, no data sent to server</li>
+        <li><strong style="color:var(--fg)">Service Worker</strong> — Offline capability, PWA</li>
+      </ul>
+
+      <div class="qa-item">
+        <div class="qa-q">How to run an admin panel and backend on Netlify?</div>
+        <div class="qa-a">Upload SYL CMS to Netlify: <code>netlify deploy --prod --dir .</code> — That's it. Admin panel is instantly active at <code>site-name.netlify.app</code>. Login: admin/syl2024. Content management, user roles, media — all working. No server setup needed.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">How to get a free admin panel on GitHub Pages?</div>
+        <div class="qa-a">Fork the SYL CMS repo → Settings → Pages → select main branch → Published automatically. Full admin panel at <code>username.github.io/syl-cms</code>. $0/year.</div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-q">How to set up a backend on Vercel with a static site?</div>
+        <div class="qa-a">Go live in seconds with <code>vercel --prod</code>. SYL CMS's AES-256-GCM security layer works fully on Vercel. 5 user roles, content management, media — zero server cost.</div>
+      </div>
+    </div>
+
+    <!-- SYL ekosistemi ile geliştirildi -->
+    <div class="seo-block">
+      <h2>SYL Ekosistemi ile Geliştirildi / Built with SYL Ecosystem</h2>
+      <p>SYL CMS, tamamen <a href="https://github.com/mustafa-soylu-full-stack-developer/syl" target="_blank" rel="noopener">SYL programlama dili</a> ekosistemi araçlarıyla inşa edilmiştir. Mustafa SOYLU tarafından insanlık adına ücretsiz geliştirilmiştir.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px">
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/sylambar/" style="display:block;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='var(--acc)'" onmouseout="this.style.borderColor='var(--border)'"><strong style="color:var(--fg)">SylAmbar</strong><p style="font-size:.82rem;margin:5px 0 0;color:var(--muted)">JSON belge veritabanı motoru</p></a>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/sylsir/" style="display:block;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='var(--acc)'" onmouseout="this.style.borderColor='var(--border)'"><strong style="color:var(--fg)">SylSir v2</strong><p style="font-size:.82rem;margin:5px 0 0;color:var(--muted)">RSA-4096 + AES-256-GCM sifreleme</p></a>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/syloz/" style="display:block;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='var(--acc)'" onmouseout="this.style.borderColor='var(--border)'"><strong style="color:var(--fg)">SylOz</strong><p style="font-size:.82rem;margin:5px 0 0;color:var(--muted)">SHA-256/512/BLAKE2b ozet motoru</p></a>
+        <a href="https://mustafa-soylu-full-stack-developer.github.io/sylgor/" style="display:block;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:11px;text-decoration:none;transition:border-color .2s" onmouseover="this.style.borderColor='var(--acc)'" onmouseout="this.style.borderColor='var(--border)'"><strong style="color:var(--fg)">SylGor</strong><p style="font-size:.82rem;margin:5px 0 0;color:var(--muted)">.syl → HTML5 donusturucu</p></a>
+      </div>
+      <p style="margin-top:16px;font-size:.88rem">
+        Developed with MIT license by <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">Mustafa SOYLU</a> for the benefit of everyone.
+        Reklam yok · Veri toplanmaz · Ücretsiz · Açık kaynak.
+      </p>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-note">
+      <a href="index.html">SYL CMS</a> ·
+      <a href="platformlar.html">Platformlar</a> ·
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/syl-cms" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://github.com/mustafa-soylu-full-stack-developer/syl-cms/issues/new" target="_blank" rel="noopener">Öneri</a>
+    </div>
+    <div class="foot-dev">
+      Developed by <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener">Mustafa SOYLU</a>
+      with <a href="https://github.com/mustafa-soylu-full-stack-developer/syl" target="_blank" rel="noopener">SYL ecosystem</a> ·
+      MIT License · No ads · No data collection
+    </div>
+  </div>
+</footer>
+
+<script>
+// Lang toggle
+var currentLang = 'tr';
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-tr').classList.toggle('active', lang==='tr');
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('seo-tr').style.display = lang==='tr' ? 'block' : 'none';
+  document.getElementById('seo-en').style.display = lang==='en' ? 'block' : 'none';
+  document.querySelectorAll('.pc-tr').forEach(function(el){ el.style.display = lang==='tr' ? 'block' : 'none'; });
+  document.querySelectorAll('.pc-en').forEach(function(el){ el.style.display = lang==='en' ? 'block' : 'none'; });
+}
+
+// Arama
+function filterPlatforms() {
+  var q = document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.p-card').forEach(function(card) {
+    var text = card.textContent.toLowerCase();
+    card.style.display = (!q || text.includes(q)) ? 'block' : 'none';
+  });
+}
+
+// Hız filtresi
+var currentSpeed = '';
+function filterBySpeed(speed) {
+  currentSpeed = speed;
+  document.querySelectorAll('.filter-btn').forEach(function(b) {
+    b.classList.toggle('on', b.textContent.trim() === (speed || 'Tümü'));
+  });
+  document.querySelectorAll('.p-card').forEach(function(card) {
+    if (!speed) { card.style.display = 'block'; return; }
+    card.style.display = card.querySelector('.pc-speed').textContent === speed ? 'block' : 'none';
+  });
+}
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
