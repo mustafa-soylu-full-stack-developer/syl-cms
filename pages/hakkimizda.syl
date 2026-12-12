@@ -1,0 +1,17 @@
+SITE_ADI SYL CMS — Hakkimizda
+TEMA karanlık
+
+BASLIK SYL CMS Hakkinda
+
+METIN SYL ekosistemi araclariyla gelistirilmis, statik ortamda tam calisan icerik yonetim sistemi.
+METIN Sunucu gerektirmez. GitHub Pages, Netlify, Vercel gibi 20+ ucretsiz platformda calisir.
+
+BOLUM SYL Araclari
+
+TABLO Arac | Kullanim Alani
+SATIR SylAmbar | JSON veri depolama
+SATIR SylSir v2 | AES-256-GCM sifreleme
+SATIR SylOz | SHA-256 butunluk kontrolu
+SATIR SylGor | .syl sayfa donusturme
+
+FOOTER
