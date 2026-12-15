@@ -1,0 +1,19 @@
+# -*- coding: syl -*-
+# hizmetler.syl — SYL CMS
+# SylGor ile derlenir: python sylgor_build.py
+SITE_ADI SYL CMS
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
+BASLIK "Hizmetlerimiz"
+METIN "Statik altyapida son kullaniciya kadar uzanan hizmet paketleri. Tum sayfalar .syl kaynaklarindan uretilir."
+KART SYL Entegrasyonu | Mevcut statik sitenize SYL CMS admin paneli ve .syl sayfa akisi eklenir
+KART Cok Dilli Icerik | Tr/En tabanli, genisletilebilir dil altyapisi
+KART Guvenli Yonetim | AES-256-GCM tabanli demo kimlik dogrulama ve rol sistemi
+KART PWA Paketleme | Cevrimdisi calisan kurulabilir site deneyimi
+STAT 4 | Hizmet Paketi
+STAT 25+ | Desteklenen Platform
+STAT 0 | Sunucu Gereksinimi
+STAT MIT | Lisans
+DUGME "Admin Panelini Dene" | /syl-cms/admin/ | primary
+DUGME "Kurulum Rehberi" | kurulum.html | ghost
+FOOTER
