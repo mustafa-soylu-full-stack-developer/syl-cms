@@ -1,0 +1,8 @@
+# -*- coding: syl -*-
+# admin/icerik.syl — SYL CMS
+SITE_ADI SYL CMS Admin
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
+BASLIK "Icerik Yonetimi"
+METIN "Sayfa ve yazi ekleme, duzenleme, yayinlama. Demo modunda degisiklikler sessionStorage'da tutulur."
+FOOTER
