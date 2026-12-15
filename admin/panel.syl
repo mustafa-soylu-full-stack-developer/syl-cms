@@ -1,0 +1,11 @@
+# -*- coding: syl -*-
+# admin/panel.syl — SYL CMS
+SITE_ADI SYL CMS Admin
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
+BASLIK "Admin Paneli"
+METIN "Rol tabanli yonetim paneli. Demo girisleri: admin/syl2024, editor/edit123, uye/uye456, misafir/mis789."
+STAT Icerik | Yonetimi
+STAT Kullanicilar | Rol Sistemi
+STAT Guvenlik | AES-256-GCM
+FOOTER
