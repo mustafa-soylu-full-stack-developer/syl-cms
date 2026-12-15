@@ -1,0 +1,8 @@
+# -*- coding: syl -*-
+# admin/kullanicilar.syl — SYL CMS
+SITE_ADI SYL CMS Admin
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
+BASLIK "Kullanici Yonetimi"
+METIN "Rol atama ve yetki duzeyleri. Super Admin ve Admin gorebilir; diger roller salt okunur."
+FOOTER
