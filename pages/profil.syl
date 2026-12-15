@@ -1,0 +1,12 @@
+# -*- coding: syl -*-
+# profil.syl — SYL CMS
+SITE_ADI SYL CMS
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
+BASLIK "Profil"
+METIN "Demo uye profili. Giris yaptiginizda rolunuze gore alanlar acilir; demo modunda veriler saklanmaz."
+KART Uye Profili | Ad, e-posta ve tercih alanlari (demo: sessionStorage)
+KART Rol Gorunumu | Misafir, Uye, Editor, Admin ve Super Admin seviyeleri
+KART Aktivite Akisi | Son islemler paneli (demo veri)
+DUGME "Demo Girisi Yap" | /syl-cms/admin/ | primary
+FOOTER
