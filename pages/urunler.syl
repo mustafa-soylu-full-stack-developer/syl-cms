@@ -1,0 +1,18 @@
+# -*- coding: syl -*-
+# urunler.syl — SYL CMS
+SITE_ADI SYL CMS
+REPO_URL https://github.com/mustafa-soylu-full-stack-developer/syl-cms
+DILLER tr, en
+BASLIK "Urunlerimiz"
+METIN "SYL ekosisteminden olusan, statik ortamda calisan urun ailesi."
+KART SYL Motoru | Iki dilli yorumlayici: TANIMLA/LET, YAZDIR/PRINT
+KART SylGor | .syl kaynagini HTML5 sayfasina ceviren derleyici
+KART SylAmbar | Sunucusuz JSON belge veritabani
+KART SylSir | AES-256-GCM + RSA-4096 hibrit sifreleme
+KART SylOz | SHA-256/512, BLAKE2b ve HMAC ozet motoru
+KART SylDamga | QR kod, Orhun transliterasyon, LSB steganografi
+STAT 6 | Modul
+STAT 52 | Uretilmis Sayfa
+STAT 10 | Canli Site
+DUGME "Tum Siteleri Incele" | https://mustafa-soylu-full-stack-developer.github.io/ | primary
+FOOTER
