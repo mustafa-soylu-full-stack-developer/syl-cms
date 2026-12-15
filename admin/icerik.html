@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Icerik — SYL CMS Admin</title>
+<link rel="icon" href="../logo.png">
+<style>:root{--bg:#08081a;--bg2:#0f0f28;--bg3:#16163a;--fg:#e2e8f0;--muted:#8892b4;
+--acc:#6366f1;--acc2:#8b5cf6;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--border:#1e2060}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.75;min-height:100vh}
+code,pre{font-family:'Cascadia Code',Consolas,monospace}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;margin-bottom:16px;
+background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;margin-bottom:12px}
+h3{font-size:1.1rem;font-weight:700;margin-bottom:9px;color:var(--acc)}
+p{color:var(--muted);margin-bottom:14px;line-height:1.8;max-width:780px}
+strong{color:var(--fg)}
+pre{background:var(--bg2);border:1px solid var(--border);border-radius:11px;padding:18px;overflow-x:auto;font-size:.88rem;line-height:1.75;color:#22c55e;margin:14px 0}
+code{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:2px 7px;font-size:.88em}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th{background:var(--bg3);padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);font-size:.8rem;text-transform:uppercase;color:var(--muted)}
+td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:.9rem}
+tr:last-child td{border-bottom:none}tr:hover td{background:var(--bg2)}
+.section{padding:52px 0;border-bottom:1px solid var(--border)}.section:last-child{border-bottom:none}
+.topbar{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;height:62px;max-width:1180px;margin:0 auto;padding:0 24px;flex-wrap:wrap;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;text-decoration:none;color:var(--fg)}
+.brand:hover{text-decoration:none;color:var(--acc)}
+.brand img{width:32px;height:32px;border-radius:50%;border:2px solid var(--acc);object-fit:contain}
+.navlinks{display:flex;gap:4px;flex-wrap:wrap}
+.navl-a{color:var(--muted);font-size:.88rem;padding:6px 12px;border-radius:8px;transition:all .15s;text-decoration:none;border:1px solid transparent}
+.navl-a:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
+.navl-anavl-active{color:var(--acc);background:rgba(255,255,255,.07);border-color:var(--border)}
+.page-hero{padding:52px 0 36px;text-align:center}
+.page-hero .breadcrumb{font-size:.82rem;color:var(--muted);margin-bottom:16px}
+.page-hero .breadcrumb a{color:var(--acc);text-decoration:none}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:20px 0}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(99,102,241,.4);transform:translateY(-3px)}
+.card h3{margin-bottom:8px}.card p{font-size:.91rem}
+.pc-tag{font-size:.72rem;padding:3px 9px;border-radius:6px;background:rgba(99,102,241,.12);color:var(--acc);display:inline-block;margin-top:9px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:11px;font-weight:600;font-size:.95rem;text-decoration:none;cursor:pointer;border:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px);text-decoration:none}
+.btn-p{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.btn-g{background:transparent;color:var(--fg);border:1px solid var(--border)}.btn-g:hover{border-color:var(--acc)}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap;margin:20px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin:20px 0}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px;text-align:center}
+.stat .sv{font-size:1.7rem;font-weight:800;color:var(--acc);font-family:monospace}
+.stat .sl{font-size:.8rem;color:var(--muted);margin-top:4px}
+footer{border-top:1px solid var(--border);padding:36px 0 28px;background:var(--bg2)}
+.foot-inner{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot-links{display:flex;gap:14px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-size:.87rem;text-decoration:none}
+.foot-links a:hover{color:var(--acc)}
+.foot-note{font-size:.82rem;color:var(--muted)}
+.form-group{margin-bottom:16px}.form-group label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:5px}
+input,select{background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:10px 14px;border-radius:9px;font-size:.9rem;outline:none;width:100%;font-family:inherit}
+input:focus,select:focus{border-color:var(--acc)}
+@media(max-width:620px){.section{padding:36px 0}.page-hero{padding:36px 0 24px}}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+.login-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:36px;width:100%;max-width:420px}
+.login-card h1{font-size:1.5rem;text-align:center}
+.lf{margin-bottom:14px}.lf label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:5px}
+input,select{background:var(--bg);border:1px solid var(--border);color:var(--fg);padding:10px 13px;border-radius:9px;font-size:.9rem;outline:none;width:100%;font-family:inherit}
+input:focus{border-color:var(--acc)}
+.btn-full{width:100%;justify-content:center}
+.demo-users{background:var(--bg3);border:1px solid var(--border);border-radius:11px;padding:14px;margin-top:16px}
+.demo-users h4{font-size:.82rem;color:var(--acc);margin-bottom:9px}
+.du{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:.82rem}
+.du:last-child{border-bottom:none}
+.rolebadge{font-size:.72rem;padding:2px 8px;border-radius:5px;font-weight:600}
+.r-sa{background:rgba(239,68,68,.15);color:var(--err)}
+.r-ed{background:rgba(99,102,241,.15);color:var(--acc)}
+.r-uy{background:rgba(34,197,94,.15);color:var(--ok)}
+.r-mi{background:rgba(136,146,180,.15);color:var(--muted)}
+.fill{background:none;border:1px solid var(--border);color:var(--acc);border-radius:7px;padding:4px 10px;font-size:.75rem;cursor:pointer}
+.fill:hover{background:var(--acc);color:#fff}
+.admin-top{background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.admin-top .ab{display:flex;align-items:center;gap:10px;font-weight:700}
+.admin-top .ab img{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:6px 12px;font-size:.84rem}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.an{color:var(--muted);font-size:.88rem;padding:7px 13px;border-radius:8px;border:1px solid transparent;text-decoration:none}
+.an:hover{color:var(--acc);background:rgba(255,255,255,.05);text-decoration:none}
+.an-active{color:var(--acc);background:rgba(99,102,241,.14)}
+.admin-main{padding:28px 24px;max-width:1080px;margin:0 auto}
+.demo-warn{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);border-radius:10px;padding:11px 16px;font-size:.83rem;color:var(--warn);margin-bottom:16px}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+</style>
+</head>
+<body>
+<div class="admin-top">
+  <a class="ab" href="panel.html"><img src="../logo.png" alt="logo" onerror="this.style.display='none'"> SYL CMS Admin</a>
+  <span class="chip" id="whoChip"></span>
+  <button class="btn btn-g" style="padding:7px 14px;font-size:.82rem" onclick="clearSess();location.replace('index.html')">Cikis (Demo)</button>
+</div>
+<nav class="admin-nav"><a class="an" href="index.html">Giris</a><a class="an" href="panel.html">Panel</a><a class="an an-active" href="icerik.html">Icerik</a><a class="an" href="kullanicilar.html">Kullanicilar</a><a class="an" href="../profil.html">Profil</a><a class="an" href="../index.html">Siteye Don</a></nav>
+<div class="admin-main">
+<div class="demo-warn">Demo modu: bu paneldeki tum degisiklikler sessionStorage'da tutulur; sekme kapaninca silinir.</div>
+<div class="section" style="border:none;padding:0">
+<h2>Icerik Yonetimi</h2>
+<p>Sayfa kayitlari ekleyip duzenleyin. Demo modunda kayitlar sessionStorage'da tutulur.</p>
+<div class="lf" style="max-width:640px"><label>Baslik</label><input id="icBaslik" placeholder="Yeni sayfa basligi"></div>
+<div class="lf" style="max-width:640px"><label>Durum</label><select id="icDurum"><option value="yayinda">Yayinda</option><option value="taslak">Taslak</option><option value="incelemede">Incelemede</option></select></div>
+<button class="btn btn-p" id="icEkle">Ekle</button>
+<table id="icTablo" style="margin-top:18px">
+<thead><tr><th>Baslik</th><th>Durum</th><th>Kaynak</th><th>Islem</th></tr></thead>
+<tbody></tbody>
+</table>
+<p style="margin-top:14px;font-size:.84rem" id="icNot"></p>
+</div>
+</div>
+<script>var ROLES={super_admin:'Super Admin',admin:'Admin',editor:'Editor',uye:'Uye',misafir:'Misafir'};
+var USERS={admin:{p:'syl2024',r:'super_admin',ad:'Admin Demo'},
+editor:{p:'edit123',r:'editor',ad:'Editor Demo'},
+uye:{p:'uye456',r:'uye',ad:'Uye Demo'},
+misafir:{p:'mis789',r:'misafir',ad:'Misafir Demo'}};
+function sess(){try{return JSON.parse(sessionStorage.getItem('sylcms_session')||'null');}catch(e){return null;}}
+function setSess(u,r){try{sessionStorage.setItem('sylcms_session',JSON.stringify({u:u,r:r,ad:(USERS[u]||{}).ad||u}));}catch(e){}}
+function clearSess(){try{sessionStorage.removeItem('sylcms_session');}catch(e){}}
+function badge(r){var c=r==='super_admin'?'r-sa':r==='editor'?'r-ed':r==='uye'?'r-uy':'r-mi';
+return '<span class="rolebadge '+c+'">'+(ROLES[r]||r)+'</span>';}
+function gate(allow){var s=sess();if(!s){location.replace('index.html');return null;}
+if(allow&&allow.indexOf(s.r)<0){document.body.innerHTML='<div class="gate"><div><h1>Erisim Yetkisi Yok</h1><p>'+s.ad+' — '+badge(s.r)+' bu sayfaya erisemez. Demo girisiyle uygun rolle deneyin.</p><a class="btn btn-p" href="index.html" style="margin-top:14px">Geri Don</a></div></div>';return null;}
+var hb=document.getElementById('whoChip');
+if(hb)hb.innerHTML=s.ad+' '+badge(s.r);
+return s;}
+var __s=gate(['super_admin','admin','editor']);function seed(){var d=[
+{b:'Anasayfa',s:'yayinda',k:'pages/anasayfa.syl'},
+{b:'Hakkimizda',s:'yayinda',k:'pages/hakkimizda.syl'},
+{b:'Hizmetler',s:'yayinda',k:'pages/hizmetler.syl'},
+{b:'Urunler',s:'yayinda',k:'pages/urunler.syl'},
+{b:'Profil',s:'yayinda',k:'pages/profil.syl'},
+{b:'Iletisim',s:'yayinda',k:'pages/iletisim.syl'}];
+try{sessionStorage.setItem('sylcms_icerik',JSON.stringify(d));}catch(e){}}
+function items(){try{return JSON.parse(sessionStorage.getItem('sylcms_icerik')||'[]');}catch(e){return [];}}
+function save(a){try{sessionStorage.setItem('sylcms_icerik',JSON.stringify(a));}catch(e){}}
+function stCls(s){return s==='yayinda'?'r-uy':s==='taslak'?'r-mi':'r-ed';}
+function render(){var t=document.querySelector('#icTablo tbody');t.innerHTML='';
+items().forEach(function(it,i){var tr=document.createElement('tr');
+tr.innerHTML='<td>'+it.b+'</td><td><span class="rolebadge '+stCls(it.s)+'">'+it.s+'</span></td><td><code>'+it.k+'</code></td>'
++'<td><button class="fill" data-i="'+i+'" data-a="durum">Durum Degistir</button> '
++'<button class="fill" data-i="'+i+'" data-a="sil" style="color:var(--err);border-color:rgba(239,68,68,.35)">Sil</button></td>';
+t.appendChild(tr);});
+Array.prototype.forEach.call(document.querySelectorAll('#icTablo .fill'),function(btn){
+btn.addEventListener('click',function(){var a=items();var i=+btn.getAttribute('data-i');
+if(btn.getAttribute('data-a')==='sil'){a.splice(i,1);}else{a[i].s=a[i].s==='yayinda'?'taslak':'yayinda';}
+save(a);render();});});}
+if(!items().length)seed();
+document.getElementById('icEkle').addEventListener('click',function(){
+var s=sess();var b=document.getElementById('icBaslik').value.trim();if(!b)return;
+if(s.r==='misafir'||s.r==='uye'){document.getElementById('icNot').textContent='Bu rol icerik ekleyemez — Editor ve ust rollere aciktir.';return;}
+var a=items();a.unshift({b:b,s:document.getElementById('icDurum').value,k:'pages/'+b.toLowerCase().replace(/[^a-z0-9]/g,'')+'.syl'});
+save(a);document.getElementById('icBaslik').value='';render();});
+render();
+</script>
+</body>
+</html>
